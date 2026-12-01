@@ -2084,7 +2084,7 @@ function type2url($type){
         }
     }
 
-    function getToken($url = 'https://yandex.ru/quasar/iot')
+    function getToken($url = 'https://yandex.ru/iot')
     {
         //Получение токенов для отправки запросов в Яндекс
 		$result = $this->curl($url, YADEVICES_COOKIE_PATH, '', '', [CURLOPT_HEADER=>true,CURLOPT_VERBOSE=>false,CURLOPT_ENCODING=>'gzip',CURLOPT_FOLLOWLOCATION=>true,CURLOPT_IPRESOLVE=>CURL_IPRESOLVE_V4]);
