@@ -1,5 +1,46 @@
 <div class="row" style="margin-right: -15px;margin-left: -15px;">
 	<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+		<form action="?" method="get" class="panel panel-default panel-body">
+			<div class="row">
+				<div class="col-md-2">
+					<input type="text" name="title" value="[#TITLE#]" class="form-control" placeholder="<#LANG_TITLE#>">
+				</div>
+				<div class="col-md-2">
+					<select name="device_type" class="form-control">
+						<option value="">Тип устройства</option>
+						[#begin TYPES#]
+						<option value="[#TITLE#]"[#if TITLE="<#DEVICE_TYPE#>"#] selected[#endif#]>[#TITLE#]</option>
+						[#end TYPES#]
+					</select>
+				</div>
+				<div class="col-md-1">
+					<input type="checkbox" name="linked" value="1"[#if LINKED="1"#] checked[#endif#]> Привязка
+				</div>
+				<div class="col-md-2">
+					<select name="house" class="form-control">
+						<option value="">Дом</option>
+						[#begin HOUSES#]
+						<option value="[#TITLE#]"[#if TITLE="<#HOUSE#>"#] selected[#endif#]>[#TITLE#]</option>
+						[#end HOUSES#]
+					</select>
+				</div>
+				<div class="col-md-2">
+					<select name="room" class="form-control">
+						<option value="">Комната</option>
+						[#begin ROOMS#]
+						<option value="[#TITLE#]"[#if TITLE="<#ROOM#>"#] selected[#endif#]>[#TITLE#]</option>
+						[#end ROOMS#]
+					</select>
+				</div>
+				<div class="col-md-3">
+					<input type="submit" class="btn btn-default btn-primary" value="<#LANG_SEARCH#> (<#TOTAL_FOUND#>)">
+					[#if FILTER_SET="1"#]
+					<a href="?view_mode=<#VIEW_MODE#>" class="btn btn-default"><#LANG_RESET#></a>
+					[#endif#]
+				</div>
+			</div>
+			<input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
+		</form>
 		<div class="table-responsive">
 			<table class="table table-striped table-bordered">
 				<thead>
@@ -7,6 +48,7 @@
 						<th>Название</th>
 						<th>Тип устройства</th>
 						<th>IOT ID</th>
+						<th>Привязка</th>
 						<th>Комната</th>
 						<th>Дом</th>
 						<th>Обновлён</th>
@@ -17,6 +59,13 @@
 					<td>[#if VALUE !=''#]<a href="?view_mode=search_yadevices&mode=switch&iot_id=[#IOT_ID#]&value=[#VALUE#]">[#endif VALUE#] <img src="[#ICON#]" width="30" height="30">[#if VALUE !=''#]</a>[#endif VALUE#]<a href="?view_mode=edit_yadevices&id=[#ID#]" title="Edit">[#TITLE#]</a></td>
 					<td>[#DEVICE_TYPE#]</td>
 					<td>[#IOT_ID#]</td>
+					<td>
+						[#if DEVICES#]
+						[#begin DEVICES#]
+						 <a href="<#ROOTHTML#>panel/devices/[#ID#].html?tab=settings" target="_blank">[#TITLE#]</a>
+						[#end DEVICES#]
+						[#endif DEVICES#]
+					</td>
 					<td>[#ROOM#]</td>
 					<td>[#HOUSE#]</td>
 					<td>[#UPDATED#]</td>
