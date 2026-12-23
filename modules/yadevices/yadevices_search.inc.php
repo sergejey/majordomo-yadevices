@@ -27,7 +27,7 @@ if ($linked) {
     if (isset($linked_devices[0])) {
         $linked_devices = array_map('current', $linked_devices);
         $linked_devices[] = 0;
-        $qry.=" AND ID IN(".implode($linked_devices,',').")";
+        $qry .= " AND ID IN(" . implode($linked_devices, ',') . ")";
     }
     $out['FILTER_SET'] = 1;
     $out['LINKED'] = $linked;
@@ -91,7 +91,7 @@ foreach ($devices as $key => $device) {
         }
     }
     if (isset($linked_devices[$device['ID']])) {
-        $s_devices = SQLSelect("SELECT * FROM devices WHERE LINKED_OBJECT IN (" . implode($linked_devices[$device['ID']], ',') . ")");
+        $s_devices = SQLSelect("SELECT * FROM devices WHERE LINKED_OBJECT IN (" . implode(',', $linked_devices[$device['ID']]) . ")");
         $devices[$key]['DEVICES'] = $s_devices;
     }
     if (stripos($device['DEVICE_TYPE'], 'devices.types.station') !== false) unset($devices[$key]["VALUE"]);
