@@ -73,7 +73,7 @@ $out['TOTAL_FOUND'] = count($devices);
 $linked_devices = array();
 $properties_temp = SQLSelect("SELECT * FROM yadevices_capabilities");
 foreach ($properties_temp as $prop) {
-    if (($prop['TITLE'] == 'devices.capabilities.on_off' or $prop['TITLE'] == 'local.online') and $prop['VALUE'] == 1) {
+    if ($prop['TITLE'] == 'devices.capabilities.on_off' or $prop['TITLE'] == 'local.online' and $prop['VALUE'] == 1) {
         $properties[$prop['YADEVICE_ID']] = $prop['VALUE'];
     }
     if ($prop['LINKED_OBJECT'] != '') {
