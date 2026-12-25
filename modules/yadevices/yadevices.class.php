@@ -1823,7 +1823,12 @@ EOD;
 						$msg['payload'] = ["command" => "playMusic", "type" => "album", 'id' => $album_id];
 					}
 				} else {
-					$msg['payload'] = $this->external_command('radio_play', '{"streamUrl":"'.$data.'"'.$param.'}');
+					// new firmware ignores the address in radio_play
+					$hls = (bool)preg_match('/\.m3u8(\?|$)/i', $data);
+					$msg['payload'] = $this->external_command('audio_play', [
+						'stream' => ['url' => $data, 'format' => $hls ? 'HLS' : 'MP3', 'type' => $hls ? 'FmRadio' : 'Track'],
+						'metadata' => new stdClass(),
+					]);
 				}
 				break;
 			case 'video':
