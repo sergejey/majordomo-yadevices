@@ -33,7 +33,7 @@ $(document).ready(function () {
       isPlaying_[#STATION_ID#] = value.playing;
     }
     else if (event_data.EVENT_DATA.NAME === 'YADEVICES_TRACKS_[#STATION_ID#]') {
-      songName_[#STATION_ID#] = value.title || 'Неизвестно';
+      songName_[#STATION_ID#] = value.title || '<#LANG_YADEVICES_UNKNOWN#>';
       artistName_[#STATION_ID#] = value.subtitle || '[#TITLE#]';
       coverUrl_[#STATION_ID#] = (value.cover || coverUrl_[#STATION_ID#]).replace(/%%/i, '200x200');
       currentProgress_[#STATION_ID#] = value.progress || 0;
@@ -100,7 +100,7 @@ function resetUI_[#STATION_ID#]() {
   allowBtn_[#STATION_ID#]('hasPlay_[#STATION_ID#]', true);
 
   $('#songName_[#STATION_ID#]').text('[#TITLE#]');
-  $('#artistName_[#STATION_ID#]').text('Управление музыкой');
+  $('#artistName_[#STATION_ID#]').text('<#LANG_YADEVICES_MUSIC_CONTROL#>');
   $('#trackCurrent_[#STATION_ID#]').text("00:00");
   $('#trackDuration_[#STATION_ID#]').text("00:00");
 }
@@ -171,7 +171,7 @@ function control_[#STATION_ID#](action, station) {
           text-overflow: ellipsis; 
           white-space: nowrap; 
           text-align: right;">
-          [#if TITLE==''#]Я.Устройства[#else#][#TITLE#][#endif#]
+          [#if TITLE==''#]<#LANG_YADEVICES_DEFAULT_TITLE#>[#else#][#TITLE#][#endif#]
         </div>
         <div id="artistName_[#STATION_ID#]" style="
           font-size: 1.6rem; 
@@ -183,7 +183,7 @@ function control_[#STATION_ID#](action, station) {
           text-overflow: ellipsis; 
           white-space: nowrap; 
           text-align: right;">
-          Управление музыкой
+          <#LANG_YADEVICES_MUSIC_CONTROL#>
         </div>
         <div style="font-size: 1.3rem; color: rgba(255,255,255,0.85); display: flex; justify-content: flex-end; gap: 4px; font-weight: 500; text-align: right; margin-top: 8px;">
           <span id="trackCurrent_[#STATION_ID#]" style="min-width: 30px; color: [#TEXTCOLOR#]; text-align: center;">00:00</span>
@@ -194,32 +194,32 @@ function control_[#STATION_ID#](action, station) {
         </div>
 
       <div id="btn_[#STATION_ID#]" style="display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 8px; flex-wrap: nowrap;">
-  <i id="hasPrev_[#STATION_ID#]" class="glyphicon glyphicon-fast-backward" title="Предыдущий" role="button" tabindex="0" aria-label="Предыдущий трек"
+  <i id="hasPrev_[#STATION_ID#]" class="glyphicon glyphicon-fast-backward" title="<#LANG_YADEVICES_PREV#>" role="button" tabindex="0" aria-label="<#LANG_YADEVICES_PREV_TRACK#>"
      style="font-size: 2.8rem; cursor: pointer; color: [#TEXTCOLOR#]; transition: color 0.3s; line-height: 1; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; user-select: none;"
      onmouseover="this.style.color=' #8bdca7';" onmouseout="this.style.color='[#TEXTCOLOR#]';"
      onclick="control_[#STATION_ID#]('prev', [#STATION_ID#]); "></i>
 
-  <i id="hasPlay_[#STATION_ID#]" class="glyphicon glyphicon-play" title="Воспроизвести" role="button" tabindex="0" aria-label="Воспроизвести"
+  <i id="hasPlay_[#STATION_ID#]" class="glyphicon glyphicon-play" title="<#LANG_YADEVICES_PLAY#>" role="button" tabindex="0" aria-label="<#LANG_YADEVICES_PLAY#>"
      style="font-size: 2.8rem; cursor: pointer; color: [#TEXTCOLOR#]; transition: color 0.3s; line-height: 1; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; user-select: none;"
      onmouseover="this.style.color=' #8bdca7';" onmouseout="this.style.color='[#TEXTCOLOR#]';"
      onclick="control_[#STATION_ID#]('play', [#STATION_ID#]); "></i>
 
-  <i id="hasPause_[#STATION_ID#]" class="glyphicon glyphicon-pause" title="Пауза" role="button" tabindex="0" aria-label="Пауза"
+  <i id="hasPause_[#STATION_ID#]" class="glyphicon glyphicon-pause" title="<#LANG_YADEVICES_PAUSE#>" role="button" tabindex="0" aria-label="<#LANG_YADEVICES_PAUSE#>"
      style="font-size: 2.8rem; cursor: pointer; color: [#TEXTCOLOR#]; transition: color 0.3s; line-height: 1; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; user-select: none;"
      onmouseover="this.style.color=' #8bdca7';" onmouseout="this.style.color='[#TEXTCOLOR#]';"
      onclick="control_[#STATION_ID#]('stop', [#STATION_ID#]); "></i>
 
-  <i id="hasNext_[#STATION_ID#]" class="glyphicon glyphicon-fast-forward" title="Следующий" role="button" tabindex="0" aria-label="Следующий трек"
+  <i id="hasNext_[#STATION_ID#]" class="glyphicon glyphicon-fast-forward" title="<#LANG_YADEVICES_NEXT#>" role="button" tabindex="0" aria-label="<#LANG_YADEVICES_NEXT_TRACK#>"
      style="font-size: 2.8rem; cursor: pointer; color: [#TEXTCOLOR#]; transition: color 0.3s; line-height: 1; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; user-select: none;"
      onmouseover="this.style.color=' #8bdca7';" onmouseout="this.style.color='[#TEXTCOLOR#]';"
      onclick="control_[#STATION_ID#]('next', [#STATION_ID#]); "></i>
 
-  <i class="glyphicon glyphicon-volume-down" title="Уменьшить громкость" role="button" tabindex="0" aria-label="Уменьшить громкость"
+  <i class="glyphicon glyphicon-volume-down" title="<#LANG_YADEVICES_VOLUME_DOWN#>" role="button" tabindex="0" aria-label="<#LANG_YADEVICES_VOLUME_DOWN#>"
      style="font-size: 2.8rem; cursor: pointer; color: [#TEXTCOLOR#]; transition: color 0.3s; line-height: 1; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; user-select: none;"
      onmouseover="this.style.color=' #8bdca7';" onmouseout="this.style.color='[#TEXTCOLOR#]';"
      onclick="control_[#STATION_ID#]('volumeDown', [#STATION_ID#]); "></i>
 
-  <i class="glyphicon glyphicon-volume-up" title="Увеличить громкость" role="button" tabindex="0" aria-label="Увеличить громкость"
+  <i class="glyphicon glyphicon-volume-up" title="<#LANG_YADEVICES_VOLUME_UP#>" role="button" tabindex="0" aria-label="<#LANG_YADEVICES_VOLUME_UP#>"
      style="font-size: 2.8rem; cursor: pointer; color: [#TEXTCOLOR#]; transition: color 0.3s; line-height: 1; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; user-select: none;"
      onmouseover="this.style.color=' #8bdca7';" onmouseout="this.style.color='[#TEXTCOLOR#]';"
      onclick="control_[#STATION_ID#]('volumeUp', [#STATION_ID#]); "></i>

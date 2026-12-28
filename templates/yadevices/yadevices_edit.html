@@ -7,25 +7,25 @@
 		<form class="form-horizontal">
 			[#if SKILLS_ID != ''#]
 			<div class="form-group">
-				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">ID навыка</label>
+				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_SKILL_ID#></label>
 				<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
 					<input value="[#SKILLS_ID#]" readonly type="text" class="form-control" onclick="$(this).select();">
 				</div>
 			</div>
 			<div class="form-group">
-				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Имя навыка</label>
+				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_SKILL_NAME#></label>
 				<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
 					<input value="[#SKILLS_NAME#]" readonly type="text" class="form-control" onclick="$(this).select();">
 				</div>
 			</div>
 			<div class="form-group">
-				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Описание навыка</label>
+				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_SKILL_DESC#></label>
 				<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
 					<input value="[#SKILLS_DESCRIPTION#]" readonly type="text" class="form-control" onclick="$(this).select();">
 				</div>
 			</div>
 			<div class="form-group">
-				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Владелец навыка</label>
+				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_SKILL_OWNER#></label>
 				<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
 					<input value="[#SKILLS_DEVELOPER_NAME#]" readonly type="text" class="form-control" onclick="$(this).select();">
 				</div>
@@ -42,13 +42,13 @@
 				</div>
 			</div>
 			<div class="form-group">
-				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Тип устройства</label>
+				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_DEVICE_TYPE#></label>
 				<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
 					<input value="[#DEVICE_TYPE#]" readonly type="text" class="form-control" onclick="$(this).select();">
 				</div>
 			</div>
 			<div class="form-group">
-				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Добавлено</label>
+				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_ADDED#></label>
 				<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
 					<input value="[#UPDATED#]" readonly type="text" class="form-control" onclick="$(this).select();">
 				</div>
@@ -59,24 +59,24 @@
 
 [#if PROPERTIES_COUNT>0#]
 <div class="panel panel-default" style="margin-top: 10px;">
-	<div class="panel-heading" style="background: radial-gradient(circle farthest-corner at 10px 10px, #ae21ff, #6121ff);color: white;border: 0px;">Умения</div>
+	<div class="panel-heading" style="background: radial-gradient(circle farthest-corner at 10px 10px, #ae21ff, #6121ff);color: white;border: 0px;"><#LANG_YADEVICES_CAPABILITIES#></div>
 	<div class="panel-body">
 		<div class="alert alert-info text-center">
-			Пока реализованно только получение статусов устройств и управление некоторыми умениями устройств.<br>
-			Так же, модуль пока не может выгружать все возможные умения, если вы заметили, что чего - либо не хватает - напишите на форум в <a href="https://mjdm.ru/forum/viewtopic.php?f=5&t=7359&p=126065#p126065" style="color: red;" target="_blank">эту тему</a>
+			<#LANG_YADEVICES_CAPABILITIES_WARN#><br>
+			<#LANG_YADEVICES_CAPABILITIES_MISSING#> <a href="https://mjdm.ru/forum/viewtopic.php?f=5&t=7359&p=126065#p126065" style="color: red;" target="_blank"><#LANG_YADEVICES_THIS_THREAD#></a>
 		</div>
 		<div class="table-responsive">
 			<form class="form">
 				<table class="table">
 					<thead>
 						<tr>
-							<th>Умение</th>
-							<th>Значение</th>
-							<th>ПУ</th>
-							<th>Объект</th>
-							<th>Свойство</th>
-							<th>Метод</th>
-							<th>Изменено</th>
+							<th><#LANG_YADEVICES_CAPABILITY#></th>
+							<th><#LANG_VALUE#></th>
+							<th><#LANG_YADEVICES_CONTROL#></th>
+							<th><#LANG_OBJECT#></th>
+							<th><#LANG_PROPERTY#></th>
+							<th><#LANG_METHOD#></th>
+							<th><#LANG_YADEVICES_CHANGED#></th>
 						</tr>
 					</thead>
 					[#begin PROPERTIES#]
@@ -84,8 +84,8 @@
 					<tr>
 						<td>
 							[#TITLE#]
-							[#if ALLOWPARAMS!=''#]<div style="color: gray;font-size: 1rem;font-style: italic;">Доступно: [#ALLOWPARAMS#]</div>[#endif#]
-							[#if READONLY==1#]<div style="color: red;font-size: 1rem;font-style: italic;">Только чтение</div>[#endif#]
+							[#if ALLOWPARAMS!=''#]<div style="color: gray;font-size: 1rem;font-style: italic;"><#LANG_YADEVICES_AVAILABLE#>: [#ALLOWPARAMS#]</div>[#endif#]
+							[#if READONLY==1#]<div style="color: red;font-size: 1rem;font-style: italic;"><#LANG_YADEVICES_READ_ONLY#></div>[#endif#]
 						</td>
 						<td>[#VALUE#]</td>
 						[#if CAN_LINK="1"#]

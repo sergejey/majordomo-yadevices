@@ -60,6 +60,17 @@ class yadevices extends module
     }
 
     /**
+     * Localized module text with English fallback
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        $name = 'LANG_' . $key;
+        return defined($name) ? constant($name) : $default;
+    }
+
+    /**
      * saveParams
      *
      * Saving module parameters
@@ -185,7 +196,7 @@ class yadevices extends module
             if(!isset($params['command'])) $params['command'] = '';
             $station = SQLSelectOne("SELECT * FROM yastations WHERE ID=" . (int)$params['station']);
 			if (empty($station['ID'])) {
-				$this->writeLog('api() -> Станция с ID ' . (int)$params['station'] . ' не найдена.', true);
+				$this->writeLog(sprintf($this->t('YADEVICES_LOG_STATION_NOT_FOUND', 'api() -> Station with ID %s not found.'), (int)$params['station']), true);
 				return;
 			}
 			
@@ -471,11 +482,11 @@ class yadevices extends module
 				}
 			} else {
 				$this->writeLog($data);
-				$this->writeLog('Не update-states');
+				$this->writeLog($this->t('YADEVICES_LOG_NOT_UPDATE_STATES', 'Not update-states'));
 			}
 		} else {
 			$this->writeLog($data);
-			$this->writeLog('Не alice-iot');
+			$this->writeLog($this->t('YADEVICES_LOG_NOT_ALICE_IOT', 'Not alice-iot'));
 		}
 	}
 	
@@ -483,16 +494,16 @@ class yadevices extends module
     {
 		$this->getConfig();
 		if(empty($this->config['AUTHORIZED'])) return false;
-		$this->writeLog('Обновляем устройства.');
+		$this->writeLog($this->t('YADEVICES_LOG_UPDATING_DEVICES', 'Updating devices.'));
         $iot_ids = array();
         $data = $this->apiRequest('https://iot.quasar.yandex.ru/m/v3/user/devices');
 		if($data == 'Unauthorized') return false;
 		if(!isset($data['status']) or $data['status'] != 'ok'){
-			$this->writeLog('Ошибка получения списка устройств', true);
+			$this->writeLog($this->t('YADEVICES_LOG_DEVICES_ERROR', 'Error getting device list'), true);
 			return false;
 		}
 		if(!isset($data['households']) or !is_array($data['households'])){
-			$this->writeLog('Ответ Яндекс не содержит списка домов.', true);
+			$this->writeLog($this->t('YADEVICES_LOG_NO_HOUSEHOLDS', 'Yandex response does not contain a list of homes.'), true);
 			return false;
 		}
 		//Пройдемся по домам
@@ -553,7 +564,7 @@ class yadevices extends module
 					
 					//И умения и свойства Станции
 					//Добавим локальные возможности
-					$local = ['artist' => 'Исполнитель', 'track' => 'Название трека', 'cover' => 'Картинка альбома', 'text' => 'Алиса произнесёт текст', 'command' => 'Алиса выполнит команду', 'dialog' => 'Алиса произнесёт текст и будет ждать ответ', 'audio' => 'Ссылка на аудиофайл или поток', 'other' => 'Другие комады вида gif:URL', 'online' => 'Подключение к Станции установлено', "volume"=>'Громкость от 1 до 10'];
+					$local = ['artist' => $this->t('YADEVICES_CAP_ARTIST', 'Artist'), 'track' => $this->t('YADEVICES_CAP_TRACK', 'Track title'), 'cover' => $this->t('YADEVICES_CAP_COVER', 'Album cover'), 'text' => $this->t('YADEVICES_CAP_TEXT', 'Alice will speak the text'), 'command' => $this->t('YADEVICES_CAP_COMMAND', 'Alice will execute the command'), 'dialog' => $this->t('YADEVICES_CAP_DIALOG', 'Alice will speak the text and wait for an answer'), 'audio' => $this->t('YADEVICES_CAP_AUDIO', 'Link to an audio file or stream'), 'other' => $this->t('YADEVICES_CAP_OTHER', 'Other commands like gif:URL'), 'online' => $this->t('YADEVICES_CAP_ONLINE', 'Connection to the Station established'), "volume" => $this->t('YADEVICES_CAP_VOLUME', 'Volume from 1 to 10')];
 					foreach($local as $title => $desc){
 						$c_rec = SQLSelectOne("SELECT * FROM yadevices_capabilities WHERE YADEVICE_ID=" . (int)$device_rec['ID'] . " AND TITLE='local." . DBSafe($title) . "'");
 						//Если нет такого умения
@@ -569,7 +580,7 @@ class yadevices extends module
 						}
 					}
 					//Добавим облачные возможности
-					$cloud = ['text' => 'Алиса произнесёт текст', 'command' => 'Алиса выполнит команду', 'aswr_scenario'=> 'Текст ответа на выполнение сценариев', 'online' => 'Станция онлайн'];
+					$cloud = ['text' => $this->t('YADEVICES_CAP_TEXT', 'Alice will speak the text'), 'command' => $this->t('YADEVICES_CAP_COMMAND', 'Alice will execute the command'), 'aswr_scenario' => $this->t('YADEVICES_CAP_ASWR_SCENARIO', 'Response text for executing scenarios'), 'online' => $this->t('YADEVICES_CAP_CLOUD_ONLINE', 'Station online')];
 					foreach($cloud as $title => $desc){
 						$c_rec = SQLSelectOne("SELECT * FROM yadevices_capabilities WHERE YADEVICE_ID=" . (int)$device_rec['ID'] . " AND TITLE='cloud." . DBSafe($title) . "'");
 						//Если нет такого умения
@@ -702,7 +713,7 @@ class yadevices extends module
 		}
         //Защита от массового удаления (и отвязки свойств) при пустом/неполном ответе
 		if (empty($iot_ids)) {
-			$this->writeLog('Яндекс вернул пустой список устройств, удаление пропущено.', true);
+			$this->writeLog($this->t('YADEVICES_LOG_EMPTY_DEVICE_LIST', 'Yandex returned an empty device list, deletion skipped.'), true);
 			$this->addScenarios();
 			return $data['updates_url'] ?? false;
 		}
@@ -711,7 +722,7 @@ class yadevices extends module
         $total = count($all_devices);
         for ($i = 0; $i < $total; $i++) {
             if (!in_array($all_devices[$i]['IOT_ID'], $iot_ids)) {
-				$this->writeLog('Устройство '.$all_devices[$i]['TITLE'].' удалено.', true);
+				$this->writeLog(sprintf($this->t('YADEVICES_LOG_DEVICE_DELETED', 'Device %s deleted.'), $all_devices[$i]['TITLE']), true);
                 $this->delete_yadevice($all_devices[$i]['ID']);
             }
         }
@@ -808,9 +819,9 @@ class yadevices extends module
         $result = $this->apiRequest('https://iot.quasar.yandex.ru/m/user/scenarios/' . $scenario_id . '/actions', 'POST', array());
 
         if (!is_array($result) || ($result["status"] ?? '') == 'error') {
-            $this->writeLog('Ошибка запуска сценария. Ответ от Яндекс: ' . (is_array($result) ? ($result["message"] ?? '') : (string)$result), true);
+            $this->writeLog(sprintf($this->t('YADEVICES_LOG_SCENARIO_RUN_ERROR', 'Error running scenario. Yandex response: %s'), is_array($result) ? ($result["message"] ?? '') : (string)$result), true);
         } else {
-            $this->writeLog('Запрошено выполнение сценария: ' . ($result["request_id"] ?? ''));
+            $this->writeLog(sprintf($this->t('YADEVICES_LOG_SCENARIO_RUN_REQUESTED', 'Scenario execution requested: %s'), ($result["request_id"] ?? '')));
         }
 
         return $result;
@@ -821,9 +832,9 @@ class yadevices extends module
         $result = $this->apiRequest('https://iot.quasar.yandex.ru/m/user/scenarios/' . $scenario_id, 'DELETE');
 
         if (!is_array($result) || ($result["status"] ?? '') == 'error') {
-            $this->writeLog('Ошибка удаления сценария. Ответ от Яндекс: ' . (is_array($result) ? ($result["message"] ?? '') : (string)$result), true);
+            $this->writeLog(sprintf($this->t('YADEVICES_LOG_SCENARIO_DELETE_ERROR', 'Error deleting scenario. Yandex response: %s'), is_array($result) ? ($result["message"] ?? '') : (string)$result), true);
         } else {
-            $this->writeLog('Запрошено удаление сценария: ' . ($result["request_id"] ?? ''));
+            $this->writeLog(sprintf($this->t('YADEVICES_LOG_SCENARIO_DELETE_REQUESTED', 'Scenario deletion requested: %s'), ($result["request_id"] ?? '')));
         }
 
         return $result;
@@ -833,7 +844,7 @@ class yadevices extends module
     {
         $station_rec = SQLSelectOne("SELECT * FROM yastations WHERE IOT_ID='" . DBSafe($iot_id) . "'");
 		if (empty($station_rec['ID'])) {
-			$this->writeLog("sendCloudTTS() -> Станция $iot_id не найдена.", true);
+			$this->writeLog(sprintf($this->t('YADEVICES_LOG_CLOUD_TTS_NOT_FOUND', 'sendCloudTTS() -> Station %s not found.'), $iot_id), true);
 			return false;
 		}
 		$phrase = preg_replace('/\^.*/u', '', (string)$phrase);
@@ -843,7 +854,7 @@ class yadevices extends module
         if (mb_strlen($phrase, 'UTF-8') >= 100) {
             $phrase = mb_substr($phrase, 0, 99, 'UTF-8');
         }
-        $this->writeLog("Отправка в облако '$action: $phrase' на " . $station_rec['TITLE']);
+        $this->writeLog(sprintf($this->t('YADEVICES_LOG_CLOUD_TTS_SENDING', "Sending to cloud '%s: %s' to %s"), $action, $phrase, $station_rec['TITLE']));
 
 
         //$action = 'phrase';
@@ -893,10 +904,10 @@ class yadevices extends module
             if (is_array($result) && ($result['status'] ?? '') == 'ok') {
                 return true;
             } else {
-                $this->writeLog("Ошибка вызова сценария для запуска CloudTTS. Ошибка: " . json_encode($result), true);
+                $this->writeLog(sprintf($this->t('YADEVICES_LOG_CLOUD_TTS_CALL_ERROR', 'Error calling scenario for CloudTTS. Error: %s'), json_encode($result)), true);
             }
         } else {
-            $this->writeLog("Ошибка обновления сценария для запуска CloudTTS. Ошибка: " . json_encode($result), true);
+            $this->writeLog(sprintf($this->t('YADEVICES_LOG_CLOUD_TTS_UPDATE_ERROR', 'Error updating scenario for CloudTTS. Error: %s'), json_encode($result)), true);
         }
         return false;
     }
@@ -996,15 +1007,13 @@ class yadevices extends module
 		}
 
 		if (isset($parameters['range']) && is_array($parameters['range'])) {
-			$parts[] = 'От ' . ($parameters['range']['min'] ?? '?')
-				. ' до ' . ($parameters['range']['max'] ?? '?')
-				. '. С шагом ' . ($parameters['range']['precision'] ?? 1);
+			$parts[] = sprintf($this->t('YADEVICES_RANGE', 'From %s to %s. Step %s'), ($parameters['range']['min'] ?? '?'), ($parameters['range']['max'] ?? '?'), ($parameters['range']['precision'] ?? 1));
 		}
 
 		// palette и scenes - имена внутреннего API, color_scene.scenes - имя из публичной документации
 		$lists = array(
-			'Цвета: ' => $parameters['palette'] ?? null,
-			'Сцены: ' => $parameters['scenes'] ?? ($parameters['color_scene']['scenes'] ?? null),
+			$this->t('YADEVICES_COLORS', 'Colors:') . ' ' => $parameters['palette'] ?? null,
+			$this->t('YADEVICES_SCENES', 'Scenes:') . ' ' => $parameters['scenes'] ?? ($parameters['color_scene']['scenes'] ?? null),
 		);
 		foreach ($lists as $caption => $list) {
 			if (!is_array($list)) continue;
@@ -1016,12 +1025,11 @@ class yadevices extends module
 		}
 
 		if (isset($parameters['temperature_k']) && is_array($parameters['temperature_k'])) {
-			$parts[] = 'Температура от ' . ($parameters['temperature_k']['min'] ?? '?')
-				. ' до ' . ($parameters['temperature_k']['max'] ?? '?') . ' К';
+			$parts[] = sprintf($this->t('YADEVICES_TEMPERATURE_RANGE', 'Temperature from %s to %s K'), ($parameters['temperature_k']['min'] ?? '?'), ($parameters['temperature_k']['max'] ?? '?'));
 		}
 
 		if (isset($parameters['color_model']) && is_scalar($parameters['color_model'])) {
-			$parts[] = 'Модель цвета: ' . $parameters['color_model'];
+			$parts[] = sprintf($this->t('YADEVICES_COLOR_MODEL', 'Color model: %s'), $parameters['color_model']);
 		}
 
 		return mb_substr(implode('. ', $parts), 0, 255);
@@ -1245,31 +1253,31 @@ class yadevices extends module
 				break;
 			case 'setVolume':
 				$command = 'text_action';
-				$data = 'громкость на ' . $data;
+				$data = 'громкость на ' . $data; // голосовая команда Алисе, не переводим
 				break;
 			case 'volumeUp':
 				$command = 'text_action';
-				$data = 'громче';
+				$data = 'громче'; // голосовая команда Алисе, не переводим
 				break;
 			case 'volumeDown':
 				$command = 'text_action';
-				$data = 'тише';
+				$data = 'тише'; // голосовая команда Алисе, не переводим
 				break;
 			case 'play':
 				$command = 'text_action';
-				$data = 'продолжи воспроизведение';
+				$data = 'продолжи воспроизведение'; // голосовая команда Алисе, не переводим
 				break;
 			case 'stop':
 				$command = 'text_action';
-				$data = 'стоп';
+				$data = 'стоп'; // голосовая команда Алисе, не переводим
 				break;
 			case 'next':
 				$command = 'text_action';
-				$data = 'следующий трек';
+				$data = 'следующий трек'; // голосовая команда Алисе, не переводим
 				break;
 			case 'prev':
 				$command = 'text_action';
-				$data = 'предыдущий трек';
+				$data = 'предыдущий трек'; // голосовая команда Алисе, не переводим
 				break;
 		}
         $this->sendCloudTTS($station['IOT_ID'], $data, $command);
@@ -1295,13 +1303,13 @@ class yadevices extends module
 				}
 			}
         } else {
-            $this->writeLog('sendCommandToStation() -> Перед тем, как отправлять команды на станцию - сформируйте токен доступа!', true);
+            $this->writeLog($this->t('YADEVICES_LOG_SEND_COMMAND_NO_TOKEN', 'sendCommandToStation() -> Before sending commands to the station, generate an access token!'), true);
         }
     }
 	
 	function sendGlagol($command, $data, $token, $ip)
     {
-        $this->writeLog("Отправляем команду '$data' на устройство $ip");
+        $this->writeLog(sprintf($this->t('YADEVICES_LOG_SENDING_COMMAND', "Sending command '%s' to device %s"), $data, $ip));
 
         $clientConfig = new ClientConfig();
         $clientConfig->setHeaders([
@@ -1486,13 +1494,13 @@ class yadevices extends module
 					$sendCMD = $this->sendValueToYandex($properties[$i]['IOT_ID'], $properties[$i]['TITLE'], $value);
 
 					if (is_array($sendCMD) && isset($sendCMD['status']) && $sendCMD['status'] == 'ok') {
-						$this->writeLog('sendValueToYandex() -> Успешно! ' . $object . '.' . $property . ' = ' . $value);
+						$this->writeLog(sprintf($this->t('YADEVICES_LOG_SEND_VALUE_SUCCESS', 'sendValueToYandex() -> Success! %s.%s = %s'), $object, $property, $value));
 					} else {
-						$this->writeLog('sendValueToYandex() -> Неверная команда: ' . $object . '.' . $property);
+						$this->writeLog(sprintf($this->t('YADEVICES_LOG_SEND_VALUE_INVALID', 'sendValueToYandex() -> Invalid command: %s.%s'), $object, $property));
 					}					
 				}
             } else {
-                 $this->writeLog('sendValueToYandex() -> Свойство ' . $properties[$i]['TITLE'] . ' доступно только для чтения!', true);
+                 $this->writeLog(sprintf($this->t('YADEVICES_LOG_SEND_VALUE_READONLY', 'sendValueToYandex() -> Property %s is read-only!'), $properties[$i]['TITLE']), true);
             }
         }
     }
@@ -1670,17 +1678,17 @@ EOD;
 					if (is_array($checkCookie) && ($checkCookie['status'] ?? '') == 'ok') {
 						$this->config['AUTHORIZED'] = 1;
 						$this->saveConfig();
-						$this->writeLog('Автоматическая авторизация из бэкапа успешна!', true);
+						$this->writeLog($this->t('YADEVICES_LOG_AUTO_AUTH_BACKUP_SUCCESS', 'Automatic authorization from backup successful!'), true);
 						return $this->apiRequest($url, $method, $params, 1);
 					}
 					@unlink(YADEVICES_COOKIE_PATH);
 					@unlink(YADEVICES_COOKIE_PATH.'_back');
-					$this->writeLog('Ошибка автоматической авторизации из бэкапа, необходима ручная авторизация', true);
+					$this->writeLog($this->t('YADEVICES_LOG_AUTO_AUTH_BACKUP_ERROR', 'Automatic authorization from backup failed, manual authorization required'), true);
 				}
 				if($wasAuthorized){
-					say("В модуле Yadevices отсутствует авторизация", gg('ThisComputer.minMsgLevel'));
+					say($this->t('YADEVICES_NO_AUTH_SAY', 'Yadevices module is not authorized'), gg('ThisComputer.minMsgLevel'));
 					if(method_exists($this, 'sendnotification')) {
-						$this->sendnotification('Авторизация отсутствует', 'warning');
+						$this->sendnotification($this->t('YADEVICES_AUTH_ABSENT', 'Authorization is missing'), 'warning');
 					}
 				}
 				return 'Unauthorized';
@@ -2072,14 +2080,14 @@ function type2url($type){
 		$result = $this->curl('https://passport.yandex.ru/pwl-yandex', $cookie_file, '', '', [CURLOPT_HEADER=>true,CURLOPT_VERBOSE=>false,CURLOPT_FOLLOWLOCATION=>true]);
 		$data = json_decode($result, true);
 		if(isset($data['error'])){
-			$this->writeLog("Ошибка подключении для получения CSRF токена: " . $data['error']);
+			$this->writeLog(sprintf($this->t('YADEVICES_LOG_CSRF_ERROR', 'Error connecting to get CSRF token: %s'), $data['error']));
 			return false;
 		}
         if (preg_match('/__CSRF__ = "([^"]+)/', $result, $m)) {
             $token = $m[1];
             return $token;
         } else {
-            $this->writeLog("Ошибка запроса CSRF токена. Токен по шаблону не найден.\n");
+            $this->writeLog($this->t('YADEVICES_LOG_CSRF_NOT_FOUND', 'CSRF token request error. Token not found by pattern.'));
             return false;
         }
     }
@@ -2090,7 +2098,7 @@ function type2url($type){
 		$result = $this->curl($url, YADEVICES_COOKIE_PATH, '', '', [CURLOPT_HEADER=>true,CURLOPT_VERBOSE=>false,CURLOPT_ENCODING=>'gzip',CURLOPT_FOLLOWLOCATION=>true,CURLOPT_IPRESOLVE=>CURL_IPRESOLVE_V4]);
 		$data = json_decode($result, true);
 		if(isset($data['error'])){
-			$this->writeLog("Ошибка подключении для получения csrfToken2 токена: " . $data['error']);
+			$this->writeLog(sprintf($this->t('YADEVICES_LOG_CSRF2_ERROR', 'Error connecting to get csrfToken2: %s'), $data['error']));
 			return false;
 		}
         if (preg_match('/"csrfToken2":"(.+?)"/', $result, $m)) {
@@ -2098,7 +2106,7 @@ function type2url($type){
             $this->csrf_token = $token;
             return $token;
         } else {
-            $this->writeLog("Ошибка получения csrfToken2 токена:\n" . $result);
+            $this->writeLog($this->t('YADEVICES_LOG_CSRF2_FAILED', 'Error getting csrfToken2:') . "\n" . $result);
             return false;
         }
     }
@@ -2138,11 +2146,11 @@ function type2url($type){
 		$result = $this->curl('https://mobileproxy.passport.yandex.net/1/bundle/oauth/token_by_sessionid', YADEVICES_COOKIE_PATH, $headers, $postvars);
         $data = json_decode($result, true);
 		if(isset($data['error'])){
-			$this->writeLog("Ошибка подключении для получения токена доступа: " . $data['error']);
+			$this->writeLog(sprintf($this->t('YADEVICES_LOG_OAUTH_ERROR', 'Error connecting to get access token: %s'), $data['error']));
 			return false;
 		}
         if (!is_array($data) || empty($data['access_token'])) {
-                $this->writeLog("Failed to get access token:\n" . $result);
+                $this->writeLog($this->t('YADEVICES_LOG_ACCESS_TOKEN_FAILED', 'Failed to get access token:') . "\n" . $result);
             return false;
         }
         // getAuth token
@@ -2160,11 +2168,11 @@ function type2url($type){
 		$result = $this->curl('https://oauth.mobile.yandex.net/1/token', YADEVICES_COOKIE_PATH, '', $postvars);
         $data = json_decode($result,true);
 		if(isset($data['error'])){
-			$this->writeLog("Ошибка при подключении для получения x-token токена: " . $data['error']);
+			$this->writeLog(sprintf($this->t('YADEVICES_LOG_XTOKEN_ERROR', 'Error connecting to get x-token: %s'), $data['error']));
 			return false;
 		}
         if (!is_array($data) || empty($data['access_token'])) {
-            $this->writeLog("Failed to get x-token token:\n" . $result);
+            $this->writeLog($this->t('YADEVICES_LOG_XTOKEN_FAILED', 'Failed to get x-token:') . "\n" . $result);
             return false;
         }
         $oauth_token = $data['access_token'];
@@ -2179,7 +2187,7 @@ function type2url($type){
         if (!empty($req['STATION_ID'])) {
             $this->getDeviceToken($req['STATION_ID'], $req['PLATFORM'] ?? '');
         } else {
-            $this->writeLog('getDeviceTokenByHand() -> Станция с ID ' . (int)$id . ' не найдена.', true);
+            $this->writeLog(sprintf($this->t('YADEVICES_LOG_DEVICE_TOKEN_NOT_FOUND', 'getDeviceTokenByHand() -> Station with ID %s not found.'), (int)$id), true);
         }
         $this->redirect("?id=" . $id . "&view_mode=edit_yastations");
     }
@@ -2196,17 +2204,17 @@ function type2url($type){
 		
 		$result = $this->curl($url, YADEVICES_COOKIE_PATH, $header);
 		if(!$result){
-			$this->writeLog("Ошибка подключения при получении локального токена.");
+			$this->writeLog($this->t('YADEVICES_LOG_LOCAL_TOKEN_CONNECT_ERROR', 'Error connecting to get local token.'));
             return false;
 		}
 
         $data = json_decode($result, true);
 		if(!is_array($data)){
-			$this->writeLog("Неожиданный ответ при получении локального токена: ".$result);
+			$this->writeLog(sprintf($this->t('YADEVICES_LOG_LOCAL_TOKEN_UNEXPECTED', 'Unexpected response when getting local token: %s'), $result));
             return false;
 		}
 		if(isset($data['error'])){
-			$this->writeLog("Ошибка подключения для получения локального токена: " . $data['error']);
+			$this->writeLog(sprintf($this->t('YADEVICES_LOG_LOCAL_TOKEN_ERROR', 'Error connecting to get local token: %s'), $data['error']));
 			return false;
 		}
         if (isset($data['status']) && $data['status'] == 'ok' && isset($data['token'])) {
@@ -2214,7 +2222,7 @@ function type2url($type){
             SQLExec("UPDATE yastations SET DEVICE_TOKEN = '" . dbSafe($data['token']) . "' WHERE STATION_ID = '" . dbSafe($device_id) . "'");
             return $data['token'];
         } else {
-            $this->writeLog("Ошибка получения локального токена:\n" . $result);
+            $this->writeLog($this->t('YADEVICES_LOG_LOCAL_TOKEN_FAILED', 'Error getting local token:') . "\n" . $result);
             return false;
         }
     }

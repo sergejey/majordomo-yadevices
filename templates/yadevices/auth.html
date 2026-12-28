@@ -1,4 +1,4 @@
-<h2>Авторизация</h2>
+<h2><#LANG_YADEVICES_AUTHORIZATION#></h2>
 [#if ERR_MSG!=""#]
 <div class="alert alert-danger">[#ERR_MSG#]</div>
 [#endif ERR_MSG#]
@@ -9,41 +9,41 @@
 
 [#if TYPE=""#]
 <div>
-    Состояние авторизации:
+    <#LANG_YADEVICES_AUTH_STATUS#>
     [#if AUTHORIZED_OK="1"#]
-    <span class="label label-success">Авторизовано</span>
+    <span class="label label-success"><#LANG_YADEVICES_AUTHORIZED#></span>
     <sup>
-    <a href="?view_mode=<#VIEW_MODE#>&type=reset" onclick="return confirm('Данные авторизации будут удалены. Продолжить?');">Удалить авторизацию</a>
+    <a href="?view_mode=<#VIEW_MODE#>&type=reset" onclick="return confirm('<#LANG_YADEVICES_REMOVE_AUTH_CONFIRM#>');"><#LANG_YADEVICES_REMOVE_AUTH#></a>
     </sup>
     [#else#]
-    <span class="label label-danger">Не авторизовано</span>
+    <span class="label label-danger"><#LANG_YADEVICES_NOT_AUTHORIZED#></span>
     [#endif#]
 </div>
 &nbsp;
-<h3>Выберите способ авторизации:</h3>
+<h3><#LANG_YADEVICES_CHOOSE_AUTH#></h3>
 <table class="table">
     <tr>
         <td>
-            <a href="?view_mode=<#VIEW_MODE#>&type=qr" class="btn btn-default">QR-код</a>
+            <a href="?view_mode=<#VIEW_MODE#>&type=qr" class="btn btn-default"><#LANG_YADEVICES_QR_CODE#></a>
         </td>
         <td>
-            Авторизация по QR-коду с помощью Умной камеры в приложении Яндекс  &nbsp <span class="label label-success">РЕКОМЕНДУЕТСЯ</span>
-        </td>
-    </tr>
-    <tr>
-        <td>
-            <a href="?view_mode=<#VIEW_MODE#>&type=otp" class="btn btn-default">Одноразовый пароль</a>
-        </td>
-        <td>
-            Авторизация с помощью одноразового пароля
+            <#LANG_YADEVICES_AUTH_QR_DESC#>  &nbsp <span class="label label-success"><#LANG_YADEVICES_RECOMMENDED#></span>
         </td>
     </tr>
     <tr>
         <td>
-            <a href="?view_mode=<#VIEW_MODE#>&type=cookie" class="btn btn-default">Cookie-файл</a>
+            <a href="?view_mode=<#VIEW_MODE#>&type=otp" class="btn btn-default"><#LANG_YADEVICES_OTP#></a>
         </td>
         <td>
-            Загрузка cookie-файла
+            <#LANG_YADEVICES_AUTH_OTP_DESC#>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <a href="?view_mode=<#VIEW_MODE#>&type=cookie" class="btn btn-default"><#LANG_YADEVICES_COOKIE_FILE#></a>
+        </td>
+        <td>
+            <#LANG_YADEVICES_AUTH_COOKIE_DESC#>
         </td>
     </tr>
 </table>

@@ -2,19 +2,19 @@
 		<div class="col-md-12" style="color:white;padding-top: 10px;padding-bottom: 10px;border-radius: 5px;background: radial-gradient(circle farthest-corner at 10px 10px, #ae21ff, #6121ff);">
 			<div class="row">
 				<div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="padding-left: 70px;">
-					Привет, я Алиса!
+					<#LANG_YADEVICES_GREETING#>
 				</div>
 				<div class="col-lg-6 col-md-6 col-sm-6 col-xs-12 text-right" style="flex-direction: column;">
-					<a href="https://mjdm.ru/forum/viewtopic.php?f=5&t=7359" target="_blank" style="margin-right: 5px;border-right: 1px solid white;padding-right: 5px;color: white;text-decoration: none;"><i class="glyphicon glyphicon-fire"></i> Баги и обсуждение</a>
+					<a href="https://mjdm.ru/forum/viewtopic.php?f=5&t=7359" target="_blank" style="margin-right: 5px;border-right: 1px solid white;padding-right: 5px;color: white;text-decoration: none;"><i class="glyphicon glyphicon-fire"></i> <#LANG_YADEVICES_BUGS_DISCUSSION#></a>
 					[#if COOKIE_FILE == 1#]
 						[#if VIEW_MODE="search_yastations" || VIEW_MODE="" || VIEW_MODE="search_yadevices"#]
-							<a href="?mode=refresh&tab=<#TAB#>&view_mode=<#VIEW_MODE#>" style="margin-right: 5px;border-right: 1px solid white;padding-right: 5px;color: white;text-decoration: none;"><i class="glyphicon glyphicon-refresh"></i> Обновить</a>
+							<a href="?mode=refresh&tab=<#TAB#>&view_mode=<#VIEW_MODE#>" style="margin-right: 5px;border-right: 1px solid white;padding-right: 5px;color: white;text-decoration: none;"><i class="glyphicon glyphicon-refresh"></i> <#LANG_REFRESH#></a>
 						[#endif#]
-						<a href="javascript://" onclick="$('#settings_block').toggle();" style="margin-right: 5px;border-right: 1px solid white;padding-right: 5px;color: white;text-decoration: none;"><i class="glyphicon glyphicon-cog"></i> Настройки</a>
+						<a href="javascript://" onclick="$('#settings_block').toggle();" style="margin-right: 5px;border-right: 1px solid white;padding-right: 5px;color: white;text-decoration: none;"><i class="glyphicon glyphicon-cog"></i> <#LANG_YADEVICES_SETTINGS#></a>
 					[#endif#]
-					<a href="?view_mode=auth" style="text-decoration:none;color:white;"><i class="glyphicon glyphicon-lock"></i> Авторизация</a>
+					<a href="?view_mode=auth" style="text-decoration:none;color:white;"><i class="glyphicon glyphicon-lock"></i> <#LANG_YADEVICES_AUTHORIZATION#></a>
 					|
-					<a href="?view_mode=logout" style="text-decoration:none;color:white;"><i class="glyphicon glyphicon-log-out"></i> Выход</a>
+					<a href="?view_mode=logout" style="text-decoration:none;color:white;"><i class="glyphicon glyphicon-log-out"></i> <#LANG_YADEVICES_LOGOUT#></a>
 				</div>
 			</div>
 		</div>
@@ -26,8 +26,8 @@
 	[#if AUTHORIZED !== 1#]
         [#if VIEW_MODE="search_yastations" || VIEW_MODE=""#]
 
-	<h2 class="text-danger">Авторизация</h2>
-	<p>Авторизация отсутствует! Необходимо заново <a href="?view_mode=auth">пройти авторизацию</a>.</p>
+	<h2 class="text-danger"><#LANG_YADEVICES_AUTHORIZATION#></h2>
+	<p><#LANG_YADEVICES_AUTH_MISSING#> <a href="?view_mode=auth"><#LANG_YADEVICES_AUTH_LINK#></a>.</p>
 
         [#endif VIEW_MODE#]
     [#endif#]
@@ -40,19 +40,19 @@
 	<div class="col-md-4 text-center" onclick="location.href='?md=yadevices&inst=&action=yadevices&view_mode='" style="cursor:pointer;padding-bottom: 5px;">
 		<div  class="ya_nav[#if VIEW_MODE="search_yastations" || VIEW_MODE="edit_yastations" || VIEW_MODE=""#]_selected[#endif#]">
 			<img style="background: white;border-radius: 50px;padding: 5px;margin-right: 5px;" src="<#ROOTHTML#>templates/yadevices/img/station.svg">
-			Управление станциями
+			<#LANG_YADEVICES_STATIONS_CONTROL#>
 		</div>
 	</div>
 	<div class="col-md-4 text-center" onclick="location.href='?md=yadevices&inst=&action=yadevices&view_mode=search_yadevices'" style="cursor:pointer;padding-bottom: 5px;">
 		<div class="ya_nav[#if VIEW_MODE="search_yadevices" || VIEW_MODE="edit_yadevices"#]_selected[#endif#]">
 		<img style="background: white;border-radius: 50px;padding: 5px;margin-right: 5px;" src="<#ROOTHTML#>templates/yadevices/img/device.svg">
-		Управление устройствами
+		<#LANG_YADEVICES_DEVICES_CONTROL#>
 	</div>
 	</div>
 	<div class="col-md-4 text-center" onclick="location.href='?md=yadevices&inst=&action=yadevices&view_mode=search_scenarios'" style="cursor:pointer;padding-bottom: 5px;">
 		<div class="ya_nav[#if VIEW_MODE="search_scenarios"#]_selected[#endif#]">
 			<img style="background: white;border-radius: 50px;padding: 5px;margin-right: 5px;" src="<#ROOTHTML#>templates/yadevices/img/scenario.svg">
-			Управление сценариями
+			<#LANG_YADEVICES_SCENARIOS_CONTROL#>
 		</div>
 	</div>
 

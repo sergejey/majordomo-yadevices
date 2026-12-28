@@ -5,7 +5,7 @@
 		<div style="padding: 10px;border: 1px solid red;margin-bottom: 5px;text-align: center;">
 			<div><img src="https://avatars.mds.yandex.net/get-iot/icons-devices-[#DEVICE_TYPE#].svg/orig" alt="" loading="lazy"></div>
 			<div><b>[#NAME#]</b></div>
-			<div>Запуск [#SCHEDULED_TIME_HUMAN#]</div>
+			<div><#LANG_YADEVICES_RUN_AT#> [#SCHEDULED_TIME_HUMAN#]</div>
 		</div>
 	</div>
 	[#end RESULT_TIMER#]
@@ -18,11 +18,11 @@
 			<table class="table table-striped table-bordered">
 				<thead>
 					<tr>
-						<th>Название</th>
+						<th><#LANG_YADEVICES_NAME#></th>
 						<th style="width: 30%;">ID</th>
-						<th>Статус</th>
-						<th>Участвуют</th>
-						<th style="width: 15%;">Опции</th>
+						<th><#LANG_YADEVICES_STATUS#></th>
+						<th><#LANG_YADEVICES_PARTICIPANTS#></th>
+						<th style="width: 15%;"><#LANG_YADEVICES_OPTIONS#></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -30,7 +30,7 @@
 				[#if CLOUDSCENARIO == 1#]
 				<tr>
 					<td colspan="5" class="warning text-center">
-						<i class="glyphicon glyphicon-arrow-down" style="vertical-align: text-top;"></i>Системный сценарий. Необходим для работы облачного TTS.
+						<i class="glyphicon glyphicon-arrow-down" style="vertical-align: text-top;"></i><#LANG_YADEVICES_SYSTEM_SCENARIO#>
 					</td>
 				</tr>
 				[#endif CLOUDSCENARIO#]
@@ -40,8 +40,8 @@
 					<td style="vertical-align: middle;">[#IS_ACTIVE#]</td>
 					<td style="vertical-align: middle;">[#ALLOWDEVICES#]</td>
 					<td style="vertical-align: middle;" class="text-center">
-						<!--- <a href="?mode=runScenario&view_mode=search_scenarios&id=[#ID#]" onclick="return confirm('Вы уверены?')" class="btn btn-warning btn-xs">Выполнить</a> --->
-						<a href="?mode=delScenario&view_mode=search_scenarios&id=[#ID#]" onclick="return confirm('Вы уверены?')" class="btn btn-danger btn-xs">Удалить</a>
+						<!--- <a href="?mode=runScenario&view_mode=search_scenarios&id=[#ID#]" onclick="return confirm('<#LANG_ARE_YOU_SURE#>')" class="btn btn-warning btn-xs">Выполнить</a> --->
+						<a href="?mode=delScenario&view_mode=search_scenarios&id=[#ID#]" onclick="return confirm('<#LANG_ARE_YOU_SURE#>')" class="btn btn-danger btn-xs"><#LANG_DELETE#></a>
 					</td>
 				</tr>
 				[#end RESULT#]

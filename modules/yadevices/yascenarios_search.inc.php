@@ -23,9 +23,9 @@ if (is_array($data['scenarios'])) {
             $data["scenarios"][$key]['CLOUDSCENARIO'] = 0;
         }
         if ($scenarios['is_active']) {
-            $data["scenarios"][$key]['IS_ACTIVE'] = 'Активен';
+            $data["scenarios"][$key]['IS_ACTIVE'] = $this->t('YADEVICES_SCENARIO_ACTIVE', 'Active');
         } else {
-            $data["scenarios"][$key]['IS_ACTIVE'] = 'Отключен';
+            $data["scenarios"][$key]['IS_ACTIVE'] = $this->t('YADEVICES_SCENARIO_INACTIVE', 'Disabled');
         }
 
 		$allowDevice = '';

@@ -1,10 +1,10 @@
 <p>
-    Отсканируйте QR-код с помощью Умной камеры в приложении Яндекс или перейдите по кнопке ниже:<br>
-	 <a href="[#AUTH_URL#]" target="_blank" class="btn btn-primary">АВТОРИЗАЦИЯ В БРАУЗЕРЕ</a>
+    <#LANG_YADEVICES_QR_HELP#><br>
+	 <a href="[#AUTH_URL#]" target="_blank" class="btn btn-primary"><#LANG_YADEVICES_AUTH_IN_BROWSER#></a>
 </p>
 <form id="auth-form" action="?" method="post" enctype="multipart/form-data">
     <div class="form-group">
-        <img src="<#ROOTHTML#>[#QR_URL#]" alt="QR код для авторизации" width="240" height="240">
+        <img src="<#ROOTHTML#>[#QR_URL#]" alt="<#LANG_YADEVICES_QR_ALT#>" width="240" height="240">
     </div>
     <div class="form-group">
         <a href="?view_mode=<#VIEW_MODE#>" class="btn btn-default"><#LANG_CANCEL#></a>
@@ -19,7 +19,7 @@
 
 <!-- Блок для отображения статуса проверки -->
 <div id="status-info" style="margin-top: 20px; padding: 10px; border-radius: 5px;">
-    <p id="status-message">Ожидание сканирования QR кода...</p>
+    <p id="status-message"><#LANG_YADEVICES_QR_WAIT#></p>
 </div>
 
 <script>
@@ -35,7 +35,7 @@ function startQRStatusCheck() {
     function checkStatus() {
         if (++attempts > maxAttempts) {
             document.getElementById('status-message').innerHTML =
-                '<span style="color: #a00;">Время ожидания истекло. Обновите страницу и получите новый QR-код.</span>';
+                '<span style="color: #a00;"><#LANG_YADEVICES_QR_TIMEOUT#></span>';
             return;
         }
         // Отправляем AJAX запрос для проверки статуса
@@ -51,33 +51,33 @@ function startQRStatusCheck() {
             success: function(response) {
                 // Обновляем сообщение о статусе
                 document.getElementById('status-message').textContent =
-                    'Ожидание сканирования QR-кода... (' + attempts + ')';
+                    '<#LANG_YADEVICES_QR_WAIT#> (' + attempts + ')';
 
                 // Проверяем, завершена ли авторизация
                 if (response && response.state === 'otp_auth_finished') {
                     // Авторизация завершена — останавливаем опрос и отправляем форму с state=ok
                     document.getElementById('status-message').innerHTML =
-					'<span style="color: green;">Авторизация успешно завершена!</span>';
+					'<span style="color: green;"><#LANG_YADEVICES_QR_SUCCESS#></span>';
 	
 					// Выполняем перенаправление с параметрами (без задержки)
 					window.location.href =
-						ROOTHTML + 'panel/yadevices.html?view_mode=auth&refresh_devices=1&ok_msg=' + encodeURIComponent('Успешная авторизация!');
+						ROOTHTML + 'panel/yadevices.html?view_mode=auth&refresh_devices=1&ok_msg=' + encodeURIComponent('<#LANG_YADEVICES_AUTH_SUCCESS#>');
 	
 				} else if (response && response.state === 'auth_error') {
 					// Ошибка авторизации — отправляем форму с state=error
 					document.getElementById('status-message').innerHTML =
-						'<span style="color: red;">Ошибка авторизации.</span>';
+						'<span style="color: red;"><#LANG_YADEVICES_AUTH_ERROR#></span>';
 		
 					// Выполняем перенаправление с параметрами (без задержки)
 					window.location.href =
-						ROOTHTML + 'panel/yadevices.html?view_mode=auth&refresh_devices=1&err_msg=' + encodeURIComponent('Ошибка авторизации!');
+						ROOTHTML + 'panel/yadevices.html?view_mode=auth&refresh_devices=1&err_msg=' + encodeURIComponent('<#LANG_YADEVICES_AUTH_ERROR#>');
 				} else {
 					// Если авторизация ещё не завершена, планируем следующий запрос
 					setTimeout(checkStatus, pollInterval);
 				}
 			},
 			error: function() {
-				console.error('Ошибка при проверке статуса авторизации');
+				console.error('<#LANG_YADEVICES_QR_ERROR_STATUS#>');
 				// При ошибке повторяем запрос через секунду
 				setTimeout(checkStatus, pollInterval);
 			}
