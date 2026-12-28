@@ -238,6 +238,10 @@ $dictionary = array(
 	'YADEVICES_LOG_CONNECT_OK_SHORT' => '.....Успешно!',
 	'YADEVICES_LOG_CONNECT_OK' => 'Соединение с %s успешно!',
 	'YADEVICES_LOG_RESENDING' => 'Повторно отправляем на %s %s: %s',
+	'YADEVICES_MDM_ID_TYPE' => 'MDM ID / тип',
+	'YADEVICES_STATION_ID' => 'ID станции',
+	'YADEVICES_IOT_ID' => 'IoT ID',
+	'YADEVICES_IOT_ID_MDM_ID' => 'IoT ID / MDM ID',
 );
 
 foreach ($dictionary as $key => $value) {

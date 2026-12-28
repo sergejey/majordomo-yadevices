@@ -60,14 +60,45 @@ class yadevices extends module
     }
 
     /**
-     * Localized module text with English fallback
+     * Load the module dictionary on demand for API/cron contexts.
+     *
+     * @access private
+     */
+    private function loadLanguage()
+    {
+        static $loaded = false;
+        if ($loaded) {
+            return;
+        }
+        $loaded = true;
+        if (!defined('ROOT')) {
+            return;
+        }
+        $lang = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : '';
+        if ($lang === 'ua') {
+            $lang = 'uk';
+        }
+        $prefix = ROOT . 'languages/' . $this->name . '_';
+        if ($lang !== '' && file_exists($prefix . $lang . '.php')) {
+            include_once($prefix . $lang . '.php');
+        }
+        if (file_exists($prefix . 'default.php')) {
+            include_once($prefix . 'default.php');
+        }
+    }
+
+    /**
+     * Localized module text with English fallback.
      *
      * @access public
      */
     function t($key, $default = '')
     {
+        $this->loadLanguage();
         $name = 'LANG_' . $key;
-        return defined($name) ? constant($name) : $default;
+        $text = defined($name) ? constant($name) : $default;
+
+        return $text;
     }
 
     /**
