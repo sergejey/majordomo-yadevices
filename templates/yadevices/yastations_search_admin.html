@@ -20,18 +20,18 @@
 					<div style="font-size: 1.2rem;">
 						<b>ID:</b> [#STATION_ID#]<br>
 						<b>IOT ID:</b> [#IOT_ID#]<br>
-						<b>Громкость:</b> [#VOLUME#]<br>
-						<b>Озвучивание событий:</b> [#if TTS="0"#]Нет[#endif TTS#]
-							[#if TTS="2"#]Облако [#if MIN_LEVEL_TEXT!=''#](&gt;= [#MIN_LEVEL_TEXT#])[#endif#][#endif TTS#]
-							[#if TTS="1"#]Локально [#if MIN_LEVEL_TEXT!=''#](&gt;= [#MIN_LEVEL_TEXT#])[#endif#][#endif TTS#]
+						<b><#LANG_YADEVICES_VOLUME#>:</b> [#VOLUME#]<br>
+						<b><#LANG_YADEVICES_TTS_EVENTS#>:</b> [#if TTS="0"#]<#LANG_NO#>[#endif TTS#]
+							[#if TTS="2"#]<#LANG_YADEVICES_CLOUD#> [#if MIN_LEVEL_TEXT!=''#](&gt;= [#MIN_LEVEL_TEXT#])[#endif#][#endif TTS#]
+							[#if TTS="1"#]<#LANG_YADEVICES_LOCAL#> [#if MIN_LEVEL_TEXT!=''#](&gt;= [#MIN_LEVEL_TEXT#])[#endif#][#endif TTS#]
 							<br>
 						[#if PLAYING="1"#]
-						<b>Исполнитель:</b> [#ARTIST#]<br>
-						<b>Название трека:</b> [#TRACK#]<br>
+						<b><#LANG_YADEVICES_ARTIST#>:</b> [#ARTIST#]<br>
+						<b><#LANG_YADEVICES_TRACK#>:</b> [#TRACK#]<br>
 						</div>
 						[#else PLAYING#]
 						<br>
-						<b>НЕ ИСПОЛНЯЕТСЯ</b>
+						<b><#LANG_YADEVICES_NOT_PLAYING#></b>
 						[#endif PLAYING#]
 					</div>
 				</div>
@@ -41,10 +41,10 @@
 	[#else#]
 	<div class="col-md-12" style="padding: 15px;">
 		<div class="alert alert-warning text-center">
-			<h2>Авторизация</h2>
-			<p>Для начала работы с модулем необходимо пройти авторизацию.</p>
+			<h2><#LANG_YADEVICES_AUTHORIZATION#></h2>
+			<p><#LANG_YADEVICES_AUTH_REQUIRED#></p>
 			<br><br>
-			[#if VIEW_MODE="search_yastations" || VIEW_MODE=""#]			<a href="?view_mode=auth" class="btn btn-success btn-sm" style="margin-right: 5px;border-right: 1px solid white;padding-right: 5px;color: white;text-decoration: none;"><i class="glyphicon glyphicon-refresh"></i> Авторизация</a>
+			[#if VIEW_MODE="search_yastations" || VIEW_MODE=""#]			<a href="?view_mode=auth" class="btn btn-success btn-sm" style="margin-right: 5px;border-right: 1px solid white;padding-right: 5px;color: white;text-decoration: none;"><i class="glyphicon glyphicon-refresh"></i> <#LANG_YADEVICES_AUTHORIZATION#></a>
 
 			[#endif#]
 		</div>

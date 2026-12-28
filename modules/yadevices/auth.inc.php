@@ -45,15 +45,15 @@ if ($type == 'otp') {
                 $checkCookie = $this->apiRequest('https://iot.quasar.yandex.ru/m/user/scenarios');
                 if ($checkCookie['status'] != 'ok') {
                     @unlink(YADEVICES_COOKIE_PATH);
-                    $out['ERR_MSG'] = 'Ошибка авторизации!';
+                    $out['ERR_MSG'] = $this->t('YADEVICES_AUTH_ERROR', 'Authorization error!');
                     return;
                 } else {
 					copy(YADEVICES_COOKIE_PATH, YADEVICES_COOKIE_PATH.'_back');
 					$this->parseUserName();
-                    $this->redirect("?view_mode=" . $this->view_mode . "&refresh_devices=1&ok_msg=" . urlencode("Успешная авторизация!"));
+                    $this->redirect("?view_mode=" . $this->view_mode . "&refresh_devices=1&ok_msg=" . urlencode($this->t('YADEVICES_AUTH_SUCCESS', 'Authorization successful!')));
                 }
             } else {
-                $out['ERR_MSG'] = 'Авторизация не пройдена. Попробуйте ещё раз.';
+                $out['ERR_MSG'] = $this->t('YADEVICES_AUTH_FAILED_RETRY', 'Authorization failed. Please try again.');
             }
         }
         $out['TRACK_ID']=$track_id;
@@ -77,11 +77,11 @@ if ($type == 'otp') {
                     $track_id = $data['track_id'];
                     $out['TRACK_ID']=$track_id;
                 } else {
-                    $out['ERR_MSG']='Ошибка авторизации. Попробуйте ещё раз.';
+                    $out['ERR_MSG'] = $this->t('YADEVICES_AUTH_ERROR_RETRY', 'Authorization error. Please try again.');
                 }
 
             } else {
-                $out['ERR_MSG'] = 'Ошибка получения CSRF-токена';
+                $out['ERR_MSG'] = $this->t('YADEVICES_CSRF_ERROR', 'Failed to get CSRF token');
             }
         }
 
@@ -112,7 +112,7 @@ if ($type == 'qr') {
 		$out['QR_URL'] = "cms/cached/yaqrcode.png";
 		$out['AUTH_URL'] = $data['link'];	
 	} else {
-		$out['ERR_MSG'] = 'Ошибка получения CSRF-токена';
+		$out['ERR_MSG'] = $this->t('YADEVICES_CSRF_ERROR', 'Failed to get CSRF token');
 	}
 }
 
@@ -124,12 +124,12 @@ if ($type == 'cookie') {
         $checkCookie = $this->apiRequest('https://iot.quasar.yandex.ru/m/user/scenarios');
         if ($checkCookie['status'] != 'ok') {
             @unlink(YADEVICES_COOKIE_PATH);
-            $out['ERR_MSG'] = 'Файл который вы загружаете не является Cookie файлом с сайта Яндекс или он устарел.';
+            $out['ERR_MSG'] = $this->t('YADEVICES_COOKIE_INVALID', 'The uploaded file is not a Yandex Cookie file or it is outdated.');
             return;
         } else {
 			copy(YADEVICES_COOKIE_PATH, YADEVICES_COOKIE_PATH.'_back');
 			$this->parseUserName();
-            $this->redirect("?view_mode=" . $this->view_mode . "&refresh_devices=1&ok_msg=" . urlencode("Успешная авторизация!"));
+            $this->redirect("?view_mode=" . $this->view_mode . "&refresh_devices=1&ok_msg=" . urlencode($this->t('YADEVICES_AUTH_SUCCESS', 'Authorization successful!')));
         }
     }
 }

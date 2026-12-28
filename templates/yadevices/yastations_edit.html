@@ -12,7 +12,7 @@
 		
 		
 		<div class="form-group">
-			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">MDM ID / Type</label>
+			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_MDM_ID_TYPE#></label>
 			<div class="col-lg-5 col-md-5 col-sm-6 col-xs-6">
 				<input id="station_id" name="station_id" value="[#ID#]" readonly type="text" class="form-control" onclick="$(this).select();">
 			</div>
@@ -21,26 +21,26 @@
 			</div>
 		</div>
 		<div class="form-group">
-			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Station ID</label>
+			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_STATION_ID#></label>
 			<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
 				<input id="station_id" name="station_id" value="[#STATION_ID#]" readonly type="text" class="form-control" onclick="$(this).select();">
 			</div>
 		</div>
 		<div class="form-group">
-			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">IoT ID</label>
+			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_IOT_ID#></label>
 			<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
 				<input id="station_id" name="station_id" value="[#IOT_ID#]" readonly type="text" class="form-control" onclick="$(this).select();">
 			</div>
 		</div>
 		<div class="form-group">
-			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Токен</label>
+			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_TOKEN#></label>
 			<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
 				[#if DEVICE_TOKEN!=""#]
 					<input id="station_id" name="station_id" value="[#DEVICE_TOKEN#]" readonly type="text" class="form-control" onclick="$(this).select();">
 				[#else#]
 				<p>
-					Необходимо сформировать токен доступа для локального управления колонкой!<br>
-					<a href="?view_mode=generate_dev_token&id=[#ID#]" class="btn btn-primary ">Сформировать токен</a>		
+					<#LANG_YADEVICES_TOKEN_REQUIRED#><br>
+					<a href="?view_mode=generate_dev_token&id=[#ID#]" class="btn btn-primary "><#LANG_YADEVICES_GENERATE_TOKEN#></a>
 				</p>
 				[#endif#]
 			</div>
@@ -49,12 +49,12 @@
 		<div class="form-group [#if ERR_IP#]has-error[#endif#]">
 			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">IP</label>
 			<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
-				<input id="ip" name="ip" value="[#IP#]" placeholder="Требуется для локального управления" type="text" class="form-control">
+				<input id="ip" name="ip" value="[#IP#]" placeholder="<#LANG_YADEVICES_IP_REQUIRED_HINT#>" type="text" class="form-control">
 			</div>
 		</div>
 		[#endif#]
 		<div class="form-group">
-			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Озвучивание событий:</label>
+			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_TTS_EVENTS#>:</label>
 			<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
 				<label class="radio-inline">
 					<input type="radio" name="tts" value="0"[#if TTS="0"#] checked[#endif#] onclick="$('#cloudTTSHelpHint').hide();"> <#LANG_NO#>
@@ -62,43 +62,43 @@
 				[#if PLATFORM == 'yandexmini' OR PLATFORM == 'yandexmicro' OR PLATFORM == 'yandexstation' OR PLATFORM == 'yandexstation_2' OR PLATFORM == 'yandexmini_2' OR PLATFORM == 'jbl_link_portable' OR PLATFORM == 'yandexmidi' OR PLATFORM == 'cucumber' OR PLATFORM == 'plum' OR PLATFORM == 'bergamot' OR PLATFORM == 'chiron' OR PLATFORM == 'pickle'#]
 					[#if DEVICE_TOKEN!="" AND IP != ""#]
 					<label class="radio-inline">
-						<input type="radio" name="tts" value="1"[#if TTS="1"#] checked[#endif#] onclick="$('#cloudTTSHelpHint').hide();"> <#LANG_YES#> (локально)
+						<input type="radio" name="tts" value="1"[#if TTS="1"#] checked[#endif#] onclick="$('#cloudTTSHelpHint').hide();"> <#LANG_YES#> <#LANG_YADEVICES_LOCAL_PAREN#>
 					</label>
 					[#else#]
-					<label class="radio-inline" style="color: gray;" onclick="alert('Недоступно, т.к. не указан IP и не получен токен для устройства.')">
-						<input type="radio" disabled> <#LANG_YES#> (локально)
+					<label class="radio-inline" style="color: gray;" onclick="alert('<#LANG_YADEVICES_TTS_UNAVAILABLE_LOCAL#>')">
+						<input type="radio" disabled> <#LANG_YES#> <#LANG_YADEVICES_LOCAL_PAREN#>
 					</label>
 					[#endif#]
 				[#endif#]
 				
 				[#if TTS_SCENARIO!=""#]
 				<label class="radio-inline">
-					<input type="radio" name="tts" value="2"[#if TTS="2"#] checked[#endif#] onclick="$('#cloudTTSHelpHint').show();"> <#LANG_YES#> (облако Yandex)
+					<input type="radio" name="tts" value="2"[#if TTS="2"#] checked[#endif#] onclick="$('#cloudTTSHelpHint').show();"> <#LANG_YES#> <#LANG_YADEVICES_CLOUD_PAREN#>
 				</label>
 				[#else#]
-				<label class="radio-inline" style="color: gray;" onclick="alert('Недоступно, т.к. произошла ошибка генерации сценария для облачного управления! Перейдите в &quot;Управеление станциями&quot; и нажмите кнопку &quot;Обновить&quot;')">
-					<input type="radio" disabled> <#LANG_YES#> (облако Yandex)
+				<label class="radio-inline" style="color: gray;" onclick="alert('<#LANG_YADEVICES_TTS_UNAVAILABLE_CLOUD_LONG#>')">
+					<input type="radio" disabled> <#LANG_YES#> <#LANG_YADEVICES_CLOUD_PAREN#>
 				</label>
 				[#endif#]
 				<div id="cloudTTSHelpHint" style="[#if TTS!="2"#]display:none;[#endif#]">
 					<p class="help-block" style="font-size: 1rem;margin-top: 5px;color:red;">
-						Если колонка не разговаривает через облако - попробуйте удалить системный сценарий облачного управления на <a href="?view_mode=search_scenarios">этой странице</a>, а после удаления - пересоздать сценарий, нажав <a href="?view_mode=refreshScenarios">сюда</a>.
+						<#LANG_YADEVICES_CLOUD_TTS_HELP_1#> <a href="?view_mode=search_scenarios"><#LANG_YADEVICES_THIS_PAGE#></a><#LANG_YADEVICES_CLOUD_TTS_HELP_2#> <a href="?view_mode=refreshScenarios"><#LANG_YADEVICES_HERE#></a>.
 					</p>
 				</div>
 			</div>
 		</div>
 		<div class="form-group">
-			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Мин. уровень важности:</label>
+			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_MIN_LEVEL#>:</label>
 			<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
-				<input id="min_level_text" placeholder="Например: %ThisComputer.minMsgLevel%" name="min_level_text" value="[#MIN_LEVEL_TEXT#]" type="text" class="form-control">
+				<input id="min_level_text" placeholder="<#LANG_YADEVICES_MIN_LEVEL_PLACEHOLDER#>" name="min_level_text" value="[#MIN_LEVEL_TEXT#]" type="text" class="form-control">
 				<label class="checkbox-inline">
-					<input type="checkbox" id="" onclick="if($(this).prop('checked')) { $('#min_level_text').val('%ThisComputer.minMsgLevel%') } else { $('#min_level_text').val('') }"> Использовать системный МУВС
+					<input type="checkbox" id="" onclick="if($(this).prop('checked')) { $('#min_level_text').val('%ThisComputer.minMsgLevel%') } else { $('#min_level_text').val('') }"> <#LANG_YADEVICES_USE_SYSTEM_LEVEL#>
 				</label>
 			</div>
 		</div>
 
 	<div class="form-group">
-		<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Использовать для вопросов (ASK):</label>
+		<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_ALLOW_ASK#>:</label>
 		<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
 				<input type="radio" name="allow_ask" value="1"[#if ALLOW_ASK="1"#] checked[#endif#]> <#LANG_YES#>
 				<input type="radio" name="allow_ask" value="0"[#if ALLOW_ASK!="1"#] checked[#endif#]> <#LANG_NO#>
@@ -108,21 +108,21 @@
 		[#if PLATFORM == 'yandexmini' OR PLATFORM == 'yandexmicro' OR PLATFORM == 'yandexstation' OR PLATFORM == 'yandexstation_2' OR PLATFORM == 'yandexmini_2' OR PLATFORM == 'jbl_link_portable' OR PLATFORM == 'yandexmidi' OR PLATFORM == 'cucumber' OR PLATFORM == 'plum' OR PLATFORM == 'bergamot' OR PLATFORM == 'chiron' OR PLATFORM == 'pickle'#]
 		
 		<div class="form-group">
-			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Плеер для сцены:</label>
+			<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_SCENE_PLAYER#>:</label>
 			<div class="col-md-5">
 				[#if DEVICE_TOKEN=="" OR IP == ""#]
-					<div style="width: 100%;height: 100%;position: absolute;z-index: 1;background: #ffffffcc;display: flex;align-items: center;justify-content: center;font-size: 1.5rem;padding-right: 30px;text-align: center;font-weight: 600;">Чтобы задействовать плеер - укажите данные IP и сформируйте токен!</div>
+					<div style="width: 100%;height: 100%;position: absolute;z-index: 1;background: #ffffffcc;display: flex;align-items: center;justify-content: center;font-size: 1.5rem;padding-right: 30px;text-align: center;font-weight: 600;"><#LANG_YADEVICES_PLAYER_REQUIRED#></div>
 				[#endif#]
 				<div [#if DEVICE_TOKEN=="" OR IP == ""#]style="opacity: 0.2;"[#endif#]>[#module name="yadevices" station="" bgcolor="46,3,66" zoom="0.9" textcolor="white"#]</div>
 			</div>
 			<div class="col-md-5" [#if DEVICE_TOKEN=="" OR IP == ""#]style="opacity: 0.2;"[#endif#]>
-				Модуль позволяет организовать простое управление мультимедиа со сцены. Дизайн уже не так себе =)<br>
+				<#LANG_YADEVICES_PLAYER_DESC#><br>
 				<code style="white-space: normal;">[&#35;module name="yadevices" station="[#ID#]" bgcolor="255,0,0" textcolor="red" zoom="0.7"&#35;]</code>
 				<div style="border-top: 1px solid lightgray;margin-top: 5px;font-size: 1rem;">
-					<b>station</b> - ID станции, которую нужно "слушать"<br>
-					<b>bgcolor</b> - RGB цвет для фона<br>
-					<b>textcolor</b> - HEX цвет для текста<br>
-					<b>zoom</b> - размер плеера
+					<b>station</b> - <#LANG_YADEVICES_PLAYER_STATION_DESC#><br>
+					<b>bgcolor</b> - <#LANG_YADEVICES_PLAYER_BGCOLOR_DESC#><br>
+					<b>textcolor</b> - <#LANG_YADEVICES_PLAYER_TEXTCOLOR_DESC#><br>
+					<b>zoom</b> - <#LANG_YADEVICES_PLAYER_ZOOM_DESC#>
 				</div>
 			</div>
 		</div>
@@ -131,7 +131,7 @@
 		<div class="form-group text-center">
 			<button type="submit" name="subm" value="Submit" class="btn btn-success"><i class="glyphicon glyphicon-floppy-saved"></i> <#LANG_SUBMIT#></button>
 			<a href="?" class="btn btn-warning "><i class="glyphicon glyphicon-share-alt"></i> <#LANG_CANCEL#></a>
-			<a href="?view_mode=delete_yastations&id=[#ID#]" onClick="return confirm('Are you sure? Please confirm.')" class="btn btn-danger" title="Delete"><i class="glyphicon glyphicon-remove"></i> Удалить</a>
+			<a href="?view_mode=delete_yastations&id=[#ID#]" onClick="return confirm('<#LANG_ARE_YOU_SURE#>')" class="btn btn-danger" title="<#LANG_DELETE#>"><i class="glyphicon glyphicon-remove"></i> <#LANG_DELETE#></a>
 			<input type="hidden" name="id" value="<#ID#>">
 			<input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
 			<input type="hidden" name="edit_mode" value="<#EDIT_MODE#>">
@@ -143,81 +143,81 @@
 
 
 <div class="panel panel-default" style="margin-top: 10px;">
-	<div class="panel-heading" style="background: radial-gradient(circle farthest-corner at 10px 10px, #ae21ff, #6121ff);color: white;border: 0px;">Тестирование и отладка</div>
+	<div class="panel-heading" style="background: radial-gradient(circle farthest-corner at 10px 10px, #ae21ff, #6121ff);color: white;border: 0px;"><#LANG_YADEVICES_TESTING_DEBUG#></div>
 	<div class="panel-body" style="background: url([#ICON_URL#]);background-size: 350px Auto;background-repeat: no-repeat;background-position: right top;">
 		<form action="?id=<#ID#>" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 			<div class="form-group">
-				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Команда:</label>
+				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_COMMAND#>:</label>
 				<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
-					<input id="text_cmd_test" style="background: transparent;" name="text" value="[#TEXT#]" placeholder="Введите команду..." type="text" class="form-control">
+					<input id="text_cmd_test" style="background: transparent;" name="text" value="[#TEXT#]" placeholder="<#LANG_YADEVICES_ENTER_COMMAND#>" type="text" class="form-control">
 				</div>
 			</div>
 			<div class="form-group">
-				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Пресеты:</label>
+				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_PRESETS#>:</label>
 				<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
-					<code style="white-space: normal;margin: 0px 5px;" onclick="$('#text_cmd_test').val($(this).text().trim());">
-						Тестовое сообщение
+					<code style="white-space: normal;margin: 0px 5px;" onclick="$('#text_cmd_test').val('Тестовое сообщение');">
+						<#LANG_YADEVICES_PRESET_TEST_MESSAGE#>
 					</code>
-					<code style="white-space: normal;margin: 0px 5px;" onclick="$('#text_cmd_test').val($(this).text().trim());">
-						громкость 6
+					<code style="white-space: normal;margin: 0px 5px;" onclick="$('#text_cmd_test').val('громкость 6');">
+						<#LANG_YADEVICES_PRESET_VOLUME_6#>
 					</code>
-					<code style="white-space: normal;margin: 0px 5px;" onclick="$('#text_cmd_test').val($(this).text().trim());">
-						включи мою музыку
+					<code style="white-space: normal;margin: 0px 5px;" onclick="$('#text_cmd_test').val('включи мою музыку');">
+						<#LANG_YADEVICES_PRESET_PLAY_MUSIC#>
 					</code>
 				</div>
 			</div>
 			<div class="form-group">
-				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Способ отправки:</label>
+				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_SEND_METHOD#>:</label>
 				<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
 					[#if PLATFORM == 'yandexmini' OR PLATFORM == 'yandexmicro' OR PLATFORM == 'yandexstation' OR PLATFORM == 'yandexstation_2' OR PLATFORM == 'yandexmini_2' OR PLATFORM == 'jbl_link_portable' OR PLATFORM == 'yandexmidi' OR PLATFORM == 'cucumber' OR PLATFORM == 'plum' OR PLATFORM == 'bergamot' OR PLATFORM == 'chiron' OR PLATFORM == 'pickle'#]
 						[#if DEVICE_TOKEN!="" AND IP != ""#]
 						<label class="radio-inline">
-							<input type="radio" onchange="if($(this).prop('checked')) {$('#sendAsOnlyLocal').show();$('#cloudTTSHelpHintdemo').hide();$('#localDialog').show();}" name="cloud" value="0" [#if TTS=="0" || TTS=="1"#] checked[#endif#]> Локально
+							<input type="radio" onchange="if($(this).prop('checked')) {$('#sendAsOnlyLocal').show();$('#cloudTTSHelpHintdemo').hide();$('#localDialog').show();}" name="cloud" value="0" [#if TTS=="0" || TTS=="1"#] checked[#endif#]> <#LANG_YADEVICES_LOCAL#>
 						</label>
 						[#else#]
-						<label class="radio-inline" style="color: gray;" onclick="alert('Недоступно, т.к. не указан IP и не получен токен для устройства.')">
-							<input type="radio" disabled> Локально
+						<label class="radio-inline" style="color: gray;" onclick="alert('<#LANG_YADEVICES_TTS_UNAVAILABLE_LOCAL#>')">
+							<input type="radio" disabled> <#LANG_YADEVICES_LOCAL#>
 						</label>
 						[#endif#]
 					[#endif#]
 					
 					[#if TTS_SCENARIO!=""#]
 					<label class="radio-inline">
-						<input onchange="if($(this).prop('checked')) {$('#sendAsOnlyLocal').hide();$('#cloudTTSHelpHintdemo').show();$('#localDialog').hide();}" type="radio" name="cloud" value="1" [#if TTS=="2"#] checked[#endif#]> Облако
+						<input onchange="if($(this).prop('checked')) {$('#sendAsOnlyLocal').hide();$('#cloudTTSHelpHintdemo').show();$('#localDialog').hide();}" type="radio" name="cloud" value="1" [#if TTS=="2"#] checked[#endif#]> <#LANG_YADEVICES_CLOUD#>
 					</label>
 					[#else#]
-					<label class="radio-inline" style="color: gray;" onclick="alert('Недоступно, т.к. произошла ошибка генерации сценария для облачного управления!')">
-						<input type="radio" disabled> Облако
+					<label class="radio-inline" style="color: gray;" onclick="alert('<#LANG_YADEVICES_TTS_UNAVAILABLE_CLOUD_SHORT#>')">
+						<input type="radio" disabled> <#LANG_YADEVICES_CLOUD#>
 					</label>
 					[#endif#]
 					<div id="cloudTTSHelpHintdemo" style="[#if TTS!="2"#]display:none;[#endif#]">
-					<p class="help-block" style="font-size: 1rem;margin-top: 5px;"> Ограничение - 100 символов<br></p>
+					<p class="help-block" style="font-size: 1rem;margin-top: 5px;"> <#LANG_YADEVICES_CLOUD_LIMIT#><br></p>
 						<p class="help-block" style="font-size: 1rem;margin-top: 5px;color:red;">
-							Если колонка не разговаривает через облако - попробуйте удалить системный сценарий облачного управления на <a href="?view_mode=search_scenarios">этой странице</a>, а после удаления - пересоздать сценарий, нажав <a href="?view_mode=refreshScenarios">сюда</a>.
+							<#LANG_YADEVICES_CLOUD_TTS_HELP_1#> <a href="?view_mode=search_scenarios"><#LANG_YADEVICES_THIS_PAGE#></a><#LANG_YADEVICES_CLOUD_TTS_HELP_2#> <a href="?view_mode=refreshScenarios"><#LANG_YADEVICES_HERE#></a>.
 						</p>
 					</div>
 				</div>
 			</div>
 			<div class="form-group" id="sendAsOnlyCloud" style="">
-				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;">Отправить как:</label>
+				<label for="" class="col-lg-2 col-md-2 col-sm-12 col-xs-12" style="text-align: left;padding: 5px 10px 0px 15px;"><#LANG_YADEVICES_SEND_AS#>:</label>
 				<div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">			
 					<label class="radio-inline">
-						<input type="radio" name="sendas" value="0" [#if SENDAS="0" || SENDAS == ''#] checked[#endif#]> Текст
+						<input type="radio" name="sendas" value="0" [#if SENDAS="0" || SENDAS == ''#] checked[#endif#]> <#LANG_YADEVICES_SEND_AS_TEXT#>
 					</label>
 					
 					<label class="radio-inline">
-						<input type="radio" name="sendas" value="1" [#if SENDAS="1"#] checked[#endif#]> Команда
+						<input type="radio" name="sendas" value="1" [#if SENDAS="1"#] checked[#endif#]> <#LANG_YADEVICES_SEND_AS_COMMAND#>
 					</label>
 					
 					<label class="radio-inline" id="sendAsOnlyLocal">
-						<input type="radio" name="sendas" value="2" [#if SENDAS="2"#] checked[#endif#]> Диалог
+						<input type="radio" name="sendas" value="2" [#if SENDAS="2"#] checked[#endif#]> <#LANG_YADEVICES_SEND_AS_DIALOG#>
 					</label>
 					
 					<p class="help-block" style="font-size: 1rem;margin-top: 5px;">
-						<b>Текст</b>: фраза будет прочитана и Алиса не будет продолжать слушать<br>
-						<b>Команда</b>: переданный текст будет восприниматься как голос, соответственно Алиса будет продолжать диалог<br>
-						<span id="localDialog"><b>Диалог</b>: переданный текст будет прочитан, и Алиса будет ждать ответ и продолжит разговор в том же контексте<br></span>
-						Всё это можно привязать к соответствующим свойствам в карточке <b>[#TITLE#]</b> в <a href="?view_mode=search_yadevices">Управлении устройствами</a><br>
+						<b><#LANG_YADEVICES_SEND_AS_TEXT#></b>: <#LANG_YADEVICES_SEND_AS_TEXT_DESC#><br>
+						<b><#LANG_YADEVICES_SEND_AS_COMMAND#></b>: <#LANG_YADEVICES_SEND_AS_COMMAND_DESC#><br>
+						<span id="localDialog"><b><#LANG_YADEVICES_SEND_AS_DIALOG#></b>: <#LANG_YADEVICES_SEND_AS_DIALOG_DESC#><br></span>
+						<#LANG_YADEVICES_BIND_HINT#> <b>[#TITLE#]</b> <#LANG_YADEVICES_BIND_HINT_LINK#> <a href="?view_mode=search_yadevices"><#LANG_YADEVICES_DEVICES_CONTROL_LINK#></a><br>
 					</p>
 				</div>
 			</div>
@@ -233,44 +233,44 @@
 </div>
 
 <div class="panel panel-default" style="margin-top: 10px;">
-	<div class="panel-heading" style="background: radial-gradient(circle farthest-corner at 10px 10px, #ae21ff, #6121ff);color: white;border: 0px;">Примеры команд API</div>
+	<div class="panel-heading" style="background: radial-gradient(circle farthest-corner at 10px 10px, #ae21ff, #6121ff);color: white;border: 0px;"><#LANG_YADEVICES_API_EXAMPLES#></div>
 	<div class="panel-body">
-		Простое сообщение:
+		<#LANG_YADEVICES_API_SIMPLE#>:
 		<pre style="color: #c7254e;background-color: #f9f2f4;border: 0px;">callAPI('/api/module/yadevices','GET',array('station'=>[#ID#], 'command'=>'text', 'data'=>'раз-два-три'));</pre>
 		
-		Возможно добавление <a href="https://yandex.ru/dev/dialogs/alice/doc/ru/speech-effects">эффектов</a>, <a href="https://yandex.ru/dev/dialogs/alice/doc/ru/sounds">звуков</a>, и проговаривание различными <a href="https://yandex.ru/dev/dialogs/alice/doc/ru/voices#actual">голосами</a>:
+		<#LANG_YADEVICES_API_EFFECTS_PREFIX#> <a href="https://yandex.ru/dev/dialogs/alice/doc/ru/speech-effects"><#LANG_YADEVICES_API_EFFECTS#></a>, <a href="https://yandex.ru/dev/dialogs/alice/doc/ru/sounds"><#LANG_YADEVICES_API_SOUNDS#></a><#LANG_YADEVICES_API_VOICES_PREFIX#> <a href="https://yandex.ru/dev/dialogs/alice/doc/ru/voices#actual"><#LANG_YADEVICES_API_VOICES#></a>:
 		<pre style="color: #c7254e;background-color: #f9f2f4;border: 0px;">callAPI('/api/module/yadevices','GET',array('station'=>[#ID#], 'command'=>'text', 'data'=>'&lt;speaker effect="megaphone"&gt;Ехал Грека через реку&lt;speaker effect="-"&gt; видит Грека в реке рак'));</pre>
 		<pre style="color: #c7254e;background-color: #f9f2f4;border: 0px;">callAPI('/api/module/yadevices','GET',array('station'=>[#ID#], 'command'=>'text', 'data'=>'&lt;speaker audio="alice-sounds-game-win-1.opus"&gt; У вас получилось!'));</pre>
 		<pre style="color: #c7254e;background-color: #f9f2f4;border: 0px;">callAPI('/api/module/yadevices','GET',array('station'=>[#ID#], 'command'=>'text', 'data'=>'&lt;speaker voice="zahar"&gt;Всем привет. Меня зовут Захар...'));</pre>
 		
-		Можно говорить шёпотом:
+		<#LANG_YADEVICES_API_WHISPER#>:
 		<pre style="color: #c7254e;background-color: #f9f2f4;border: 0px;">callAPI('/api/module/yadevices','GET',array('station'=>[#ID#], 'command'=>'text', 'data'=>'&lt;speaker is_whisper="true"&gt;Ты чего шумишь? Спят все!'));</pre>
 		
-		Можно проговорить сообщение с определённым уровнем громкости, после сообщения громкость вернётся на текущий уровень (<b>только локальный режим через цикл</b>):
+		<#LANG_YADEVICES_API_VOLUME_MSG#> (<b><#LANG_YADEVICES_LOCAL_CYCLE_ONLY#></b>):
 		<pre style="color: #c7254e;background-color: #f9f2f4;border: 0px;">callAPI('/api/module/yadevices','GET',array('station'=>[#ID#], 'command'=>'text', 'data'=>'Это сообщение я говорю с уровнем громкости семь', 'volume'=>7));</pre>
 		
-		Или так (иожно использовать при отправке из привязанных свойств)(<b>только локальный режим через цикл</b>):
+		<#LANG_YADEVICES_API_VOLUME_ALT#>(<b><#LANG_YADEVICES_LOCAL_CYCLE_ONLY#></b>):
 		<pre style="color: #c7254e;background-color: #f9f2f4;border: 0px;">callAPI('/api/module/yadevices','GET',array('station'=>[#ID#], 'command'=>'text', 'data'=>'Это сообщение я говорю с уровнем громкости восемь^8'));</pre>
 
-		Выполнение команды:
+		<#LANG_YADEVICES_API_EXECUTE_COMMAND#>:
 		<pre style="color: #c7254e;background-color: #f9f2f4;border: 0px;">callAPI('/api/module/yadevices','GET',array('station'=>[#ID#], 'command'=>'command', 'data'=>'Включи чайник'));</pre>
 		
-		Сообщение и продолжение диалога (В облачном режиме равносильно выполнению команды):
+		<#LANG_YADEVICES_API_DIALOG#>:
 		<pre style="color: #c7254e;background-color: #f9f2f4;border: 0px;">callAPI('/api/module/yadevices','GET',array('station'=>[#ID#], 'command'=>'dialog', 'data'=>'А вы знали, что зебры чёрные в белую полоску?'));</pre>
 		 
-		Изменение громкости от 0.1 до 10.0:
+		<#LANG_YADEVICES_API_SET_VOLUME#>:
 		<pre style="color: #c7254e;background-color: #f9f2f4;border: 0px;">callAPI('/api/module/yadevices','GET',array('station'=>[#ID#],'command'=>'setVolume','data'=>6));</pre>
 		
-		Управление громкостью (прибавить/убавить: volumeUp/volumeDown):
+		<#LANG_YADEVICES_API_VOLUME_CONTROL#>:
 		<pre style="color: #c7254e;background-color: #f9f2f4;border: 0px;">callAPI('/api/module/yadevices','GET',array('station'=>[#ID#],'command'=>'volumeUp'));</pre>
 		
-		Управление воспроизведением (play, stop, prev, next):
+		<#LANG_YADEVICES_API_PLAYBACK_CONTROL#>:
 		<pre style="color: #c7254e;background-color: #f9f2f4;border: 0px;">callAPI('/api/module/yadevices','GET',array('station'=>[#ID#],'command'=>'play'));</pre>
 		
-		Можно отправлять ссылки на песни и альбомы в Яндекс.Музыке, а также ссылки на аудиопотоки, mp3 и ogg файлы (<b>только локальный режим</b>):
+		<#LANG_YADEVICES_API_AUDIO_PREFIX#> (<b><#LANG_YADEVICES_LOCAL_ONLY#></b>):
 		<pre style="color: #c7254e;background-color: #f9f2f4;border: 0px;">callAPI('/api/module/yadevices','GET',array('station'=>[#ID#],'command'=>'audio', 'data'=>'https://music.yandex.ru/album/46628/track/450105'));</pre>
 		
-		На Станции с HDMI и экраном можно отправлять ссылки на Youtube (<b>только локальный режим</b>):
+		<#LANG_YADEVICES_API_YOUTUBE_PREFIX#> (<b><#LANG_YADEVICES_LOCAL_ONLY#></b>):
 		<pre style="color: #c7254e;background-color: #f9f2f4;border: 0px;">callAPI('/api/module/yadevices','GET',array('station'=>[#ID#],'command'=>'video', 'data'=>'https://youtu.be/00QoDkBsVjs'));</pre>
 	</div>
 </div>

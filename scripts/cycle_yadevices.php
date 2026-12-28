@@ -29,6 +29,13 @@ use \WSSC\Components\ClientConfig;
 $ctl = new control_modules();
 
 include_once(DIR_MODULES . 'yadevices/yadevices.class.php');
+$yadevices_lang = defined('SETTINGS_SITE_LANGUAGE') ? SETTINGS_SITE_LANGUAGE : '';
+if ($yadevices_lang && file_exists(ROOT . 'languages/yadevices_' . $yadevices_lang . '.php')) {
+    include_once(ROOT . 'languages/yadevices_' . $yadevices_lang . '.php');
+}
+if (file_exists(ROOT . 'languages/yadevices_default.php')) {
+    include_once(ROOT . 'languages/yadevices_default.php');
+}
 $yadevices = new yadevices();
 
 $latest_check_cycle = 0;
@@ -36,7 +43,7 @@ $latest_check = 0;
 $sendPlayerState = false;
 $volRefresh = '';
 
-echo date("H:i:s") . " запуск " . basename(__FILE__) . PHP_EOL;
+echo date("H:i:s") . " " . $yadevices->t('YADEVICES_LOG_START', 'starting') . " " . basename(__FILE__) . PHP_EOL;
 
 //Конфиг
 $yadevices->getConfig();
@@ -49,7 +56,7 @@ if(!empty($yadevices->config['AUTHORIZED'])){
 	$quasar['ANSWER'] = '';
 	$stations[] = $quasar;
 } else {
-	echo date("H:i:s") . " Авторизация отсутствует! Подключение к облаку не производится." . PHP_EOL;
+	echo date("H:i:s") . " " . $yadevices->t('YADEVICES_LOG_NO_AUTH_CLOUD', 'Authorization is missing! Cloud connection is not being established.') . PHP_EOL;
 }
 
 //Сделаем массив с ключамм в виде IOT_ID
@@ -76,7 +83,7 @@ while(true) {
 			} else {
 				$stations[$key]['IS_CONNECT'] = time();
 				unset($stations[$key]['CONNECT']);
-				echo date('H:i:s') . ' Соединение с '. $station['TITLE'] . ' прервано. Попытка соединения.' . PHP_EOL;
+				echo date('H:i:s') . ' ' . sprintf($yadevices->t('YADEVICES_LOG_CONNECTION_LOST_RETRY', 'Connection to %s lost. Attempting to reconnect.'), $station['TITLE']) . PHP_EOL;
 			}
 		}
 	}
@@ -102,7 +109,7 @@ while(true) {
 						} catch(Exception $e){
 							$stations[$key]['IS_CONNECT'] = time();
 							unset($stations[$key]['CONNECT']);
-							echo date('H:i:s') . ' Соединение с '. $station['TITLE'] . ' прервано.' . PHP_EOL;
+							echo date('H:i:s') . ' ' . sprintf($yadevices->t('YADEVICES_LOG_CONNECTION_LOST', 'Connection to %s lost.'), $station['TITLE']) . PHP_EOL;
 							continue;
 						}
 						$stations[$key]['LAST_MESSAGE'] = time();
@@ -112,7 +119,7 @@ while(true) {
 								print_r($response);
 								$stations[$key]['IS_CONNECT'] = time();
 								unset($stations[$key]['CONNECT']);
-								echo date('H:i:s') . ' Соединение с '. $station['TITLE'] . ' прервано.' . PHP_EOL;
+								echo date('H:i:s') . ' ' . sprintf($yadevices->t('YADEVICES_LOG_CONNECTION_LOST', 'Connection to %s lost.'), $station['TITLE']) . PHP_EOL;
 								continue;
 							}
 							$message = json_decode($response['message'], true);
@@ -125,21 +132,21 @@ while(true) {
 								} catch(Exception $e){
 									$stations[$key]['IS_CONNECT'] = time();
 									unset($stations[$key]['CONNECT']);
-									echo date('H:i:s') . ' Соединение с '. $station['TITLE'] . ' прервано.' . PHP_EOL;
+									echo date('H:i:s') . ' ' . sprintf($yadevices->t('YADEVICES_LOG_CONNECTION_LOST', 'Connection to %s lost.'), $station['TITLE']) . PHP_EOL;
 									continue;
 								}
 							} else {
 								$response_arr = json_decode($response, true);
 								//if($station['TITLE'] == "Яндекс Станция") print_r($response_arr);
 								if(!isset($response_arr['state'])) {
-									echo date('H:i:s') . ' Неожиданное сообщение от ' . $station['TITLE'] . ": " . $response . PHP_EOL;
+									echo date('H:i:s') . ' ' . sprintf($yadevices->t('YADEVICES_LOG_UNEXPECTED_MESSAGE', 'Unexpected message from %s: %s'), $station['TITLE'], $response) . PHP_EOL;
 									continue;
 								}
 								if(isset($response_arr['requestId'])){
 									if(isset($station['ANSWER'][$response_arr['requestId']])) {
 										if($response_arr['status'] != "SUCCESS"){
-											echo date('H:i:s') . ' Ошибка выполнения команды '. $station['ANSWER'][$response_arr['requestId']]['command'].': '.$station['ANSWER'][$response_arr['requestId']]['value'].' - '.$response_arr['status'] . PHP_EOL;
-											$yadevices->writeLog("Ошибка в ответ на отправленную команду: ". $station['ANSWER'][$response_arr['requestId']]['command'].': '.$station['ANSWER'][$response_arr['requestId']]['value'].' - '.$response_arr['status']);
+											echo date('H:i:s') . ' ' . sprintf($yadevices->t('YADEVICES_LOG_COMMAND_ERROR', 'Command execution error %s: %s - %s'), $station['ANSWER'][$response_arr['requestId']]['command'], $station['ANSWER'][$response_arr['requestId']]['value'], $response_arr['status']) . PHP_EOL;
+											$yadevices->writeLog(sprintf($yadevices->t('YADEVICES_LOG_COMMAND_RESPONSE_ERROR', 'Error in response to sent command: %s: %s - %s'), $station['ANSWER'][$response_arr['requestId']]['command'], $station['ANSWER'][$response_arr['requestId']]['value'], $response_arr['status']));
 										}
 										unset($stations[$key]['ANSWER'][$response_arr['requestId']]);
 									}
@@ -223,7 +230,7 @@ while(true) {
 		while(!empty($stations[$key]['TTS_QUEUE'])){
 			$item = array_shift($stations[$key]['TTS_QUEUE']);
 			if($item['time'] < time() - TTS_QUEUE_TTL){
-				echo date("H:i:s").' Фраза для '.$station['TITLE'].' устарела в очереди и пропущена: '.$item['value'].PHP_EOL;
+				echo date("H:i:s") . ' ' . sprintf($yadevices->t('YADEVICES_LOG_PHRASE_EXPIRED', 'Phrase for %s expired in queue and was skipped: %s'), $station['TITLE'], $item['value']) . PHP_EOL;
 				continue;
 			}
 			$operations[] = ['DATANAME'=>$key, 'DATAVALUE'=>$item['raw'], 'FROM_TTS_QUEUE'=>1];
@@ -248,7 +255,7 @@ while(true) {
 					$value = $data[1];
 					if(isset($data[2])){
 						$stations[$station_id]['TVOLUME'] = ['start'=>time()+2, 'end'=>time() + 30, 'volume'=>$stations[$station_id]['VOLUME']*0.1];
-						echo date("H:i:s")." Отправляем на ".$stations[$station_id]['TITLE']." setVolume". ": " . $data[2]*0.1.PHP_EOL;
+						echo date("H:i:s") . ' ' . sprintf($yadevices->t('YADEVICES_LOG_SENDING_SET_VOLUME', 'Sending to %s setVolume: %s'), $stations[$station_id]['TITLE'], $data[2]*0.1) . PHP_EOL;
 						$stations[$station_id]['CONNECT']->send($yadevices->message('setVolume', $data[2]*0.1, $stations[$station_id]['DEVICE_TOKEN']));
 					}
 				} else {
@@ -264,10 +271,10 @@ while(true) {
 				}
 				$message = $yadevices->message($command, $value, $stations[$station_id]['DEVICE_TOKEN'], $id);
 				if($value != '') $value = ': '.$value;
-				echo date("H:i:s")." Отправляем на ".$stations[$station_id]['TITLE']." " . $command . $value.PHP_EOL;
+				echo date("H:i:s") . ' ' . sprintf($yadevices->t('YADEVICES_LOG_SENDING_COMMAND_TO', 'Sending to %s %s'), $stations[$station_id]['TITLE'], $command . $value) . PHP_EOL;
 				if(!empty($message)) $stations[$station_id]['CONNECT']->send($message);
 			}
-			else echo date("H:i:s")." Станция ".$stations[$station_id]['TITLE']." не в сети. Сообщение не передано.".PHP_EOL;
+			else echo date("H:i:s") . ' ' . sprintf($yadevices->t('YADEVICES_LOG_STATION_OFFLINE', 'Station %s is offline. Message not sent.'), $stations[$station_id]['TITLE']) . PHP_EOL;
 		}
 	}
 	
@@ -295,13 +302,13 @@ function connect($stations){
 		if($station['IS_CONNECT'] != 0 and $station['IS_CONNECT'] <= time()){
 			if(!empty($station['IP']) and !empty($station['DEVICE_TOKEN'])){
 				if(!isset($station['CONNECTION_OFF'])){
-					echo date('H:i:s') . ' Устанавливаем соединение с '. $station['TITLE'];
+					echo date('H:i:s') . ' ' . sprintf($yadevices->t('YADEVICES_LOG_CONNECTING', 'Connecting to %s'), $station['TITLE']);
 				}
 				if($station['TITLE'] == 'Quasar'){
 					$url = $yadevices->refreshDevices();
 					if(!$url){
 						if(!isset($station['CONNECTION_OFF'])){
-							echo '.....URL не получен. Попытки подключения раз в '. RECONNECT_TIME .' секунд.'.PHP_EOL;
+							echo sprintf($yadevices->t('YADEVICES_LOG_NO_URL', '.....URL not received. Connection attempts every %s seconds.'), RECONNECT_TIME) . PHP_EOL;
 							$stations[$key]['CONNECTION_OFF'] = 1;
 						}
 						$stations[$key]['IS_CONNECT'] = time()+RECONNECT_TIME;
@@ -313,7 +320,7 @@ function connect($stations){
 						$connect = new WebSocketClient($url, $quazarConfig);
 					} catch(Exception $e) {
 						if(!isset($station['CONNECTION_OFF'])){
-							echo '.....Не успешно. Попытки подключения раз в '. RECONNECT_TIME .' секунд.'.PHP_EOL;
+							echo sprintf($yadevices->t('YADEVICES_LOG_CONNECT_FAILED', '.....Unsuccessful. Connection attempts every %s seconds.'), RECONNECT_TIME) . PHP_EOL;
 							$stations[$key]['CONNECTION_OFF'] = 1;
 						}
 						$stations[$key]['IS_CONNECT'] = time()+RECONNECT_TIME;
@@ -336,7 +343,7 @@ function connect($stations){
 						$token = $yadevices->getDeviceToken($station['STATION_ID'], $station['PLATFORM']);
 						if(!$token){
 							$stations[$key]['IS_CONNECT'] = time()+RECONNECT_TIME;
-							echo date('H:i:s') . '.....ошибка получения токена! Разрываем соединение. Попытки подключения раз в '. RECONNECT_TIME .' секунд.'.PHP_EOL;
+							echo date('H:i:s') . sprintf($yadevices->t('YADEVICES_LOG_TOKEN_ERROR', '.....token obtaining error! Disconnecting. Connection attempts every %s seconds.'), RECONNECT_TIME) . PHP_EOL;
 							$stations[$key]['CONNECTION_OFF'] = 1;
 							$connect->close();
 							continue;
@@ -351,16 +358,16 @@ function connect($stations){
 					$stations[$key]['LAST_MESSAGE'] = time();
 					$stations[$key]['IS_CONNECT'] = 0;
 					if(!isset($station['CONNECTION_OFF'])){
-						echo '.....Успешно!'.PHP_EOL;
+						echo $yadevices->t('YADEVICES_LOG_CONNECT_OK_SHORT', '.....Successful!') . PHP_EOL;
 					} else {
-						echo date('H:i:s') . ' Cоединение с '. $station['TITLE'] . ' успешно!'. PHP_EOL;
+						echo date('H:i:s') . ' ' . sprintf($yadevices->t('YADEVICES_LOG_CONNECT_OK', 'Connection to %s successful!'), $station['TITLE']) . PHP_EOL;
 						unset($stations[$key]['CONNECTION_OFF']);
 					}
 					//Если есть неотправленное сообщение, например, при устаревании токена (Invalid token)
 					if(is_array($station['ANSWER'])){
 						foreach($station['ANSWER'] as $id=>$answer){
 							$connect->send($yadevices->message($answer['command'], $answer['value'], $token, $id));
-							echo date("H:i:s")." Повторно отправляем на ".$station['TITLE']. " " . $answer['command'] .": ". $answer['value'].PHP_EOL;
+							echo date("H:i:s") . ' ' . sprintf($yadevices->t('YADEVICES_LOG_RESENDING', 'Resending to %s %s: %s'), $station['TITLE'], $answer['command'], $answer['value']) . PHP_EOL;
 						}
 					}
 				} else {
@@ -370,7 +377,7 @@ function connect($stations){
 						$stations[$key]['ONLINE'] = 0;
 					}
 					if(!isset($station['CONNECTION_OFF'])){
-						echo '.....Не успешно. Попытки подключения раз в '. RECONNECT_TIME .' секунд.'.PHP_EOL;
+						echo sprintf($yadevices->t('YADEVICES_LOG_CONNECT_FAILED', '.....Unsuccessful. Connection attempts every %s seconds.'), RECONNECT_TIME) . PHP_EOL;
 						$stations[$key]['CONNECTION_OFF'] = 1;
 					} 
 				}

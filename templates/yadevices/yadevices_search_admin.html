@@ -7,18 +7,18 @@
 				</div>
 				<div class="col-md-2">
 					<select name="device_type" class="form-control">
-						<option value="">Тип устройства</option>
+						<option value=""><#LANG_YADEVICES_DEVICE_TYPE#></option>
 						[#begin TYPES#]
 						<option value="[#TITLE#]"[#if TITLE="<#DEVICE_TYPE#>"#] selected[#endif#]>[#TITLE#]</option>
 						[#end TYPES#]
 					</select>
 				</div>
 				<div class="col-md-1">
-					<input type="checkbox" name="linked" value="1"[#if LINKED="1"#] checked[#endif#]> Привязка
+					<input type="checkbox" name="linked" value="1"[#if LINKED="1"#] checked[#endif#]> <#LANG_YADEVICES_LINK#>
 				</div>
 				<div class="col-md-2">
 					<select name="house" class="form-control">
-						<option value="">Дом</option>
+						<option value=""><#LANG_YADEVICES_HOUSE#></option>
 						[#begin HOUSES#]
 						<option value="[#TITLE#]"[#if TITLE="<#HOUSE#>"#] selected[#endif#]>[#TITLE#]</option>
 						[#end HOUSES#]
@@ -26,7 +26,7 @@
 				</div>
 				<div class="col-md-2">
 					<select name="room" class="form-control">
-						<option value="">Комната</option>
+						<option value=""><#LANG_YADEVICES_ROOM#></option>
 						[#begin ROOMS#]
 						<option value="[#TITLE#]"[#if TITLE="<#ROOM#>"#] selected[#endif#]>[#TITLE#]</option>
 						[#end ROOMS#]
@@ -45,18 +45,18 @@
 			<table class="table table-striped table-bordered">
 				<thead>
 					<tr>
-						<th>Название</th>
-						<th>Тип устройства</th>
-						<th>IOT ID</th>
-						<th>Привязка</th>
-						<th>Комната</th>
-						<th>Дом</th>
-						<th>Обновлён</th>
+						<th><#LANG_YADEVICES_NAME#></th>
+						<th><#LANG_YADEVICES_DEVICE_TYPE#></th>
+						<th><#LANG_YADEVICES_IOT_ID#></th>
+						<th><#LANG_YADEVICES_LINK#></th>
+						<th><#LANG_YADEVICES_ROOM#></th>
+						<th><#LANG_YADEVICES_HOUSE#></th>
+						<th><#LANG_YADEVICES_UPDATED#></th>
 					</tr>
 				</thead>
 				[#begin RESULT#]
 				<tr>
-					<td>[#if VALUE !=''#]<a href="?view_mode=search_yadevices&mode=switch&iot_id=[#IOT_ID#]&value=[#VALUE#]">[#endif VALUE#] <img src="[#ICON#]" width="30" height="30">[#if VALUE !=''#]</a>[#endif VALUE#]<a href="?view_mode=edit_yadevices&id=[#ID#]" title="Edit">[#TITLE#]</a></td>
+					<td>[#if VALUE !=''#]<a href="?view_mode=search_yadevices&mode=switch&iot_id=[#IOT_ID#]&value=[#VALUE#]">[#endif VALUE#] <img src="[#ICON#]" width="30" height="30">[#if VALUE !=''#]</a>[#endif VALUE#]<a href="?view_mode=edit_yadevices&id=[#ID#]" title="<#LANG_EDIT#>">[#TITLE#]</a></td>
 					<td>[#DEVICE_TYPE#]</td>
 					<td>[#IOT_ID#]</td>
 					<td>
